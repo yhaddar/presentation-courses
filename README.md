@@ -18,7 +18,7 @@ npm run dev
 ## Data Analyst
 - Excel, Google Sheets, SQL, Python and Power BI.
 - 12 French-language sessions / 84 teaching slides.
-- Real-data practice using the UCI Online Retail dataset and selected Moroccan public statistical sources, with source and scope limitations stated in the course material.
+- Exercises are designed around the UCI Online Retail source and selected Moroccan public statistical catalogues; source acquisition instructions and provenance requirements are documented separately. Raw datasets are not bundled in this commit.
 - Dedicated presentation mode with keyboard navigation, fullscreen, trainer notes and revealable corrections.
 
 ```bash
