@@ -1,9 +1,10 @@
-import {useMemo,useState} from 'react'
+import {useEffect,useMemo,useState} from 'react'
 import {dataAnalysisModules,type Lesson} from './content/modules'
 import {PresentationMode} from './components/presentation/presentation-mode'
 import './index.css'
 export default function App(){
- const [mid,setMid]=useState(dataAnalysisModules[0].id),[lid,setLid]=useState(dataAnalysisModules[0].lessons[0].id),[present,setPresent]=useState(false),[done,setDone]=useState<string[]>([])
+ const [done,setDone]=useState<string[]>(()=>{try{return JSON.parse(localStorage.getItem('datalab-progress')??'[]')}catch{return []}}),[mid,setMid]=useState(dataAnalysisModules[0].id),[lid,setLid]=useState(dataAnalysisModules[0].lessons[0].id) ,[present,setPresent]=useState(false)
+ useEffect(()=>{localStorage.setItem('datalab-progress',JSON.stringify(done))},[done]);
  const mod=dataAnalysisModules.find(m=>m.id===mid)??dataAnalysisModules[0],lesson=mod.lessons.find(l=>l.id===lid)??mod.lessons[0],all=useMemo(()=>dataAnalysisModules.flatMap(m=>m.lessons),[]),pct=Math.round(done.length/all.length*100)
  const choose=(id:string)=>{const m=dataAnalysisModules.find(x=>x.id===id)!;setMid(id);setLid(m.lessons[0].id)}
  const pick=(l:Lesson)=>{setLid(l.id);setPresent(false)}
