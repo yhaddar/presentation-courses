@@ -33,4 +33,4 @@ npm run dev
 - `Esc`: exit presentation
 - Use the fullscreen control for projector / classroom delivery.
 
-Each course is self-contained. Progress is currently held in the browser session and is not synced to a backend.
+Each course is self-contained. Learner completion progress is saved in local browser storage. No backend or account is required.
