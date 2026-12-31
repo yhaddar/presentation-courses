@@ -174,7 +174,7 @@ export const dataAnalysisModules:Module[]=[
       {
         "id": "da07",
         "title": "Python 2 — Pandas, nettoyage, analyse exploratoire et visualisation",
-        "duration": "Séances 2–3",
+        "duration": "Séance 2",
         "objective": "Préparer un dataset de manière reproductible, explorer ses tendances et communiquer des constats vérifiables.",
         "context": "Le fichier de ventes contient des dates, valeurs manquantes, quantités négatives et descriptions incohérentes.",
         "concepts": "DataFrame/Series ; dtypes ; isna ; duplicated ; astype ; to_datetime ; loc/query ; assign ; groupby ; merge ; statistiques descriptives ; quantiles ; valeurs extrêmes ; Matplotlib ; histogramme ; boxplot ; bar chart ; série temporelle ; corrélation et limites d’interprétation.",
@@ -228,7 +228,7 @@ export const dataAnalysisModules:Module[]=[
       {
         "id": "da11",
         "title": "Power BI 3 — DAX, dashboard et projet décisionnel",
-        "duration": "Séances 3–4",
+        "duration": "Séance 3",
         "objective": "Créer des mesures fiables, concevoir un rapport interactif et défendre des recommandations fondées sur les données.",
         "context": "Les décideurs veulent comparer chiffre d’affaires, nombre de factures, panier moyen et évolution temporelle.",
         "concepts": "Mesure vs colonne calculée ; SUM, SUMX, DISTINCTCOUNT, DIVIDE, CALCULATE, FILTER ; contexte de ligne et de filtre ; time intelligence ; KPI ; pages ; segments ; drill-through ; tooltips ; accessibilité ; performance ; validation ; RLS et limites.",
