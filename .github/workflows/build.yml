@@ -12,9 +12,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Build Office course
-        working-directory: office-course
-        run: npm install && npm run build
-      - name: Build Data Analysis course
-        working-directory: data-analysis-course
-        run: npm install && npm run build
+      - name: Install Office dependencies
+        run: npm install --prefix office-course
+      - name: Install Data Analyst dependencies
+        run: npm install --prefix data-analysis-course
+      - name: Verify root workspace build command
+        run: npm run build:all
