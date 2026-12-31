@@ -1,9 +1,10 @@
-import {useMemo,useState} from 'react'
+import {useEffect,useMemo,useState} from 'react'
 import {officeModules,type Lesson} from './content/modules'
 import {PresentationMode} from './components/presentation/presentation-mode'
 import './index.css'
 export default function App(){
- const [mid,setMid]=useState(officeModules[0].id),[lid,setLid]=useState(officeModules[0].lessons[0].id),[present,setPresent]=useState(false),[done,setDone]=useState<string[]>([])
+ const [done,setDone]=useState<string[]>(()=>{try{return JSON.parse(localStorage.getItem('atelier-office-progress')??'[]')}catch{return []}}),[mid,setMid]=useState(officeModules[0].id),[lid,setLid]=useState(officeModules[0].lessons[0].id) ,[present,setPresent]=useState(false)
+ useEffect(()=>{localStorage.setItem('atelier-office-progress',JSON.stringify(done))},[done]);
  const mod=officeModules.find(m=>m.id===mid)??officeModules[0],lesson=mod.lessons.find(l=>l.id===lid)??mod.lessons[0],all=useMemo(()=>officeModules.flatMap(m=>m.lessons),[]),pct=Math.round(done.length/all.length*100)
  const choose=(id:string)=>{const m=officeModules.find(x=>x.id===id)!;setMid(id);setLid(m.lessons[0].id)}
  const pick=(l:Lesson)=>{setLid(l.id);setPresent(false)}
