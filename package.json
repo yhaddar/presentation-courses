@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "node scripts/dev-all.mjs",
     "dev:all": "node scripts/dev-all.mjs",
-    "dev:office": "npm --prefix office-course run dev -- --host 127.0.0.1 --port 5173 --strictPort",
+    "dev:office": "npm --prefix office-course run dev -- --host 127.0.0.1 --port 5176 --strictPort",
     "dev:data": "npm --prefix data-analysis-course run dev -- --host 127.0.0.1 --port 5174 --strictPort",
     "build": "npm run build:all",
     "build:all": "node scripts/build-all.mjs",
