@@ -26,7 +26,7 @@ export const dataAnalysisModules:Module[]=[
       {
         "id": "da01",
         "title": "Excel 1 — Découvrir l’environnement et organiser les données",
-        "duration": "Séance 1",
+        "duration": "120 min · Séance 1",
         "objective": "Partir de zéro : comprendre l’interface Excel, créer un classeur propre et saisir des données structurées.",
         "context": "Vous recevez un fichier de suivi commercial et devez le transformer en classeur fiable, compréhensible et facile à partager.",
         "concepts": "Classeur, feuille, ligne, colonne, cellule et plage ; ruban et barre de formule ; types texte/nombre/date ; formats ; largeur et hauteur ; insertion/suppression ; références de feuille ; enregistrement XLSX/CSV/PDF ; tableaux Excel ; tri, filtres et validation de données.",
@@ -42,7 +42,7 @@ export const dataAnalysisModules:Module[]=[
       {
         "id": "da02",
         "title": "Excel 2 — Formules, références et calculs",
-        "duration": "Séance 2",
+        "duration": "120 min · Séance 2",
         "objective": "Écrire, recopier et vérifier des formules sans erreurs, des calculs simples aux références mixtes.",
         "context": "Le responsable veut calculer le chiffre d’affaires, les remises, la TVA et les commissions à partir d’un tableau de transactions.",
         "concepts": "Syntaxe = ; opérateurs + - * / ^ ; priorité des opérations et parenthèses ; références relatives A1, absolues $A$1 et mixtes A$1/$A1 ; recopie ; poignée de recopie ; références inter-feuilles ; fonctions SOMME, MOYENNE, MIN, MAX, NB, NBVAL ; erreurs #DIV/0!, #NOM?, #VALEUR! et ####.",
@@ -58,7 +58,7 @@ export const dataAnalysisModules:Module[]=[
       {
         "id": "da03",
         "title": "Excel 3 — Fonctions conditionnelles, texte, dates et recherches",
-        "duration": "Séance 3",
+        "duration": "120 min · Séance 3",
         "objective": "Utiliser les fonctions indispensables pour répondre à des questions métier et automatiser les contrôles.",
         "context": "Une équipe commerciale doit classer les commandes, calculer des indicateurs par région et retrouver les informations d’un produit.",
         "concepts": "SI, SI.CONDITIONS, ET, OU, SIERREUR ; SOMME.SI, SOMME.SI.ENS, NB.SI, NB.SI.ENS, MOYENNE.SI.ENS ; RECHERCHEX et alternative INDEX/EQUIV ; GAUCHE, DROITE, STXT, NBCAR, SUPPRESPACE, CONCAT/TEXTE.JOINDRE ; AUJOURDHUI, DATE, ANNEE, MOIS, FIN.MOIS, NB.JOURS.OUVRES ; gestion des cellules vides.",
@@ -74,7 +74,7 @@ export const dataAnalysisModules:Module[]=[
       {
         "id": "da04",
         "title": "Excel 4 — Nettoyage, analyse, tableaux croisés et dashboard",
-        "duration": "Séance 4",
+        "duration": "120 min · Séance 4",
         "objective": "Passer d’un fichier brut à une analyse claire, interactive et actualisable.",
         "context": "La direction souhaite comprendre les tendances de vente, comparer les produits et suivre les indicateurs sans refaire les calculs chaque semaine.",
         "concepts": "Nettoyage des doublons et valeurs manquantes ; rechercher/remplacer ; texte en colonnes ; validation ; mise en forme conditionnelle ; tri multi-critères ; sous-totaux ; tableaux croisés dynamiques ; champs lignes/colonnes/valeurs/filtres ; segments ; graphiques croisés ; KPI ; graphiques adaptés ; introduction à Power Query pour importer, typer, filtrer, fusionner et actualiser.",
@@ -99,7 +99,7 @@ export const dataAnalysisModules:Module[]=[
       {
         "id": "da03",
         "title": "Google Sheets : analyse collaborative et fonctions dynamiques",
-        "duration": "Séance 1",
+        "duration": "120 min · Séance 1",
         "objective": "Créer un reporting partagé qui se met à jour sans multiplier les copies.",
         "context": "Une équipe suit des indicateurs sociaux marocains et doit partager une synthèse avec plusieurs contributeurs.",
         "concepts": "Import XLSX/CSV ; paramètres régionaux ; FILTER ; SORT ; UNIQUE ; QUERY ; IMPORTRANGE ; protections ; validation ; commentaires et historique.",
@@ -123,7 +123,7 @@ export const dataAnalysisModules:Module[]=[
       {
         "id": "da04",
         "title": "SQL : modèle relationnel et requêtes fondamentales",
-        "duration": "Séance 1",
+        "duration": "120 min · Séance 1",
         "objective": "Comprendre le schéma relationnel et extraire des lignes avec précision.",
         "context": "L’analyste doit répondre à des questions de ventes à partir de tables séparées sans exporter toute la base.",
         "concepts": "Tables et colonnes ; types ; clés primaires/étrangères ; cardinalité ; SELECT ; WHERE ; ORDER BY ; DISTINCT ; NULL ; LIMIT.",
@@ -138,7 +138,7 @@ export const dataAnalysisModules:Module[]=[
       {
         "id": "da05",
         "title": "SQL : jointures, agrégations et analyses métier",
-        "duration": "Séance 2",
+        "duration": "120 min · Séance 2",
         "objective": "Combiner plusieurs tables sans dupliquer les mesures et produire des agrégats fiables.",
         "context": "La direction veut le chiffre d’affaires mensuel par pays et les meilleurs clients, tout en conservant les entités sans transaction.",
         "concepts": "INNER/LEFT JOIN ; GROUP BY ; HAVING ; CASE ; CTE ; sous-requêtes ; COUNT DISTINCT ; fonctions de fenêtre ; grain après jointure.",
@@ -162,7 +162,7 @@ export const dataAnalysisModules:Module[]=[
       {
         "id": "da06",
         "title": "Python : environnement, syntaxe et notebooks",
-        "duration": "Séance 1",
+        "duration": "120 min · Séance 1",
         "objective": "Installer un environnement reproductible et écrire des scripts simples pour l’analyse.",
         "context": "L’analyste doit automatiser une préparation répétitive et garder une trace de son raisonnement.",
         "concepts": "Python ; variables et types ; listes/dictionnaires ; conditions ; boucles ; fonctions ; imports ; venv ; Jupyter ; chemins relatifs ; CSV/Excel.",
@@ -177,7 +177,7 @@ export const dataAnalysisModules:Module[]=[
       {
         "id": "da07",
         "title": "Python 2 — Pandas, nettoyage, analyse exploratoire et visualisation",
-        "duration": "Séance 2",
+        "duration": "120 min · Séance 2",
         "objective": "Préparer un dataset de manière reproductible, explorer ses tendances et communiquer des constats vérifiables.",
         "context": "Le fichier de ventes contient des dates, valeurs manquantes, quantités négatives et descriptions incohérentes.",
         "concepts": "DataFrame/Series ; dtypes ; isna ; duplicated ; astype ; to_datetime ; loc/query ; assign ; groupby ; merge ; statistiques descriptives ; quantiles ; valeurs extrêmes ; Matplotlib ; histogramme ; boxplot ; bar chart ; série temporelle ; corrélation et limites d’interprétation.",
@@ -201,7 +201,7 @@ export const dataAnalysisModules:Module[]=[
       {
         "id": "da09",
         "title": "Power BI : connexion et préparation avec Power Query",
-        "duration": "Séance 1",
+        "duration": "120 min · Séance 1",
         "objective": "Importer des sources hétérogènes et construire une préparation réactualisable.",
         "context": "Un rapport combine les transactions UCI et un fichier d’indicateurs publics du Maroc, sans mélanger leurs périmètres.",
         "concepts": "Connecteurs ; étapes appliquées ; types ; profils de colonnes ; fusion/ajout ; pivot/dépivot ; paramètres ; erreurs ; actualisation.",
@@ -216,7 +216,7 @@ export const dataAnalysisModules:Module[]=[
       {
         "id": "da10",
         "title": "Modèle en étoile et relations analytiques",
-        "duration": "Séance 2",
+        "duration": "120 min · Séance 2",
         "objective": "Concevoir un modèle clair qui évite les ambiguïtés de filtre et les doubles comptes.",
         "context": "Le rapport doit analyser ventes par date, produit, client et pays sans relations ambiguës.",
         "concepts": "Tables de faits/dimensions ; grain ; clés ; cardinalité ; relations 1-* ; sens de filtre ; table calendrier ; hiérarchies ; schéma en étoile.",
@@ -231,7 +231,7 @@ export const dataAnalysisModules:Module[]=[
       {
         "id": "da11",
         "title": "Power BI 3 — DAX, dashboard et projet décisionnel",
-        "duration": "Séance 3",
+        "duration": "120 min · Séance 3",
         "objective": "Créer des mesures fiables, concevoir un rapport interactif et défendre des recommandations fondées sur les données.",
         "context": "Les décideurs veulent comparer chiffre d’affaires, nombre de factures, panier moyen et évolution temporelle.",
         "concepts": "Mesure vs colonne calculée ; SUM, SUMX, DISTINCTCOUNT, DIVIDE, CALCULATE, FILTER ; contexte de ligne et de filtre ; time intelligence ; KPI ; pages ; segments ; drill-through ; tooltips ; accessibilité ; performance ; validation ; RLS et limites.",
