@@ -1,85 +1,37 @@
-export const dataAnalysisModules = [
-  {
-    id: 'intro',
-    title: 'Introduction to Data Analysis',
-    lessons: [
-      {
-        id: 'lesson-1',
-        title: 'What is Data Analysis?',
-        content: (
-          <div>
-            <h2>Understanding Data Analysis</h2>
-            <p>Data analysis is the process of inspecting, cleansing, transforming, and modeling data to discover useful information, draw conclusions, and support decision-making.</p>
-            <h3>Key Components</h3>
-            <ul>
-              <li>Data Collection</li>
-              <li>Data Cleaning</li>
-              <li>Exploratory Data Analysis</li>
-              <li>Statistical Analysis</li>
-              <li>Data Visualization</li>
-              <li>Predictive Modeling</li>
-            </ul>
-          </div>
-        )
-      },
-      {
-        id: 'lesson-2',
-        title: 'The Data Analysis Process',
-        content: (
-          <div>
-            <h2>Data Analysis Workflow</h2>
-            <p>A typical data analysis process includes:</p>
-            <ol>
-              <li>Define Objectives</li>
-              <li>Collect Data</li>
-              <li>Clean and Prepare Data</li>
-              <li>Explore Data</li>
-              <li>Analyze Data</n              </li>
-              <li>Interpret Results</n              </li>
-              <li>Communicate Findings</n              </li>
-            </ol>
-          </div>
-        )
-      }
-    ]
-  },
-  {
-    id: 'statistics',
-    title: 'Statistics Fundamentals',
-    lessons: [
-      {
-        id: 'lesson-1',
-        title: 'Descriptive Statistics',
-        content: (
-          <div>
-            <h2>Descriptive Statistics</h2>
-            <p>Descriptive statistics summarize and describe the main features of a dataset.</p>
-            <h3>Common Measures</h3>
-            <ul>
-              <li>Measures of Central Tendency: Mean, Median, Mode</li>
-              <li>Measures of Dispersion: Range, Variance, Standard Deviation</li>
-              <li>Shape of Distribution: Skewness, Kurtosis</li>
-            </ul>
-          </div>
-        )
-      },
-      {
-        id: 'lesson-2',
-        title: 'Inferential Statistics',
-        content: (
-          <div>
-            <h2>Inferential Statistics</h2>
-            <p>Inferential statistics allow us to make predictions or inferences about a population based on a sample of data.</p>
-            <h3>Key Concepts</h3>
-            <ul>
-              <li>Hypothesis Testing</li>
-              <li>Confidence Intervals</li>
-              <li>p-values</li>
-              <li>Statistical Significance</li>
-            </ul>
-          </div>
-        )
-      }
-    ]
-  }
+export type Slide={kicker:string;title:string;body:string;bullets:string[];example:string;task:string;answer:string;notes:string}
+export type Lesson={id:string;title:string;duration:string;objective:string;slides:Slide[]}
+export type Module={id:string;title:string;subtitle:string;icon:string;lessons:Lesson[]}
+const make=(id:string,title:string,duration:string,objective:string,concept:string,points:string[],example:string,task:string,answer:string,workflow:string):Lesson=>({id,title,duration,objective,slides:[
+{kicker:'01 · CONTEXTE',title,body:objective,bullets:['Partir d’une question métier claire','Identifier les données nécessaires','Définir le résultat attendu'],example,task:'Quel indicateur ou quelle décision cette analyse doit-elle éclairer ?',answer:'Une analyse utile répond à une question précise et documente ses hypothèses.',notes:'Demander aux participants de formuler une question métier avant de parler de l’outil.'},
+{kicker:'02 · CONCEPTS',title:'Les notions à maîtriser',body:concept,bullets:points,example,task:'Expliquez chaque notion avec vos propres mots.',answer:concept,notes:'Faire reformuler les concepts et vérifier les confusions fréquentes.'},
+{kicker:'03 · MÉTHODE',title:'Workflow professionnel',body:workflow,bullets:['Contrôler la qualité et la traçabilité','Séparer préparation, analyse et restitution','Vérifier les résultats avec un test indépendant'],example,task:'Reproduisez le workflow sur un petit jeu de données.',answer:'Documenter chaque transformation et conserver une version source non modifiée.',notes:'Montrer la méthode complète, puis laisser les apprenants refaire sans aide.'},
+{kicker:'04 · CAS PRATIQUE',title:'Atelier guidé',body:'Mettez les notions en pratique sur un cas réaliste, de la donnée brute à une conclusion exploitable.',bullets:['Préparer les données','Réaliser les calculs ou transformations','Présenter une conclusion avec preuve'],example,task,answer,notes:'Prévoir 10 à 15 minutes de pratique et évaluer la démarche autant que le résultat.'},
+{kicker:'05 · VALIDATION',title:'Défi & corrigé',body:'Réalisez le défi sans consulter le corrigé, puis comparez votre résultat et justifiez vos choix.',bullets:['Vérifier les hypothèses','Contrôler les cas limites','Communiquer une recommandation'],example,task,answer,notes:'Demander à chaque participant de présenter une conclusion et une limite de son analyse.'}
+]})
+export const dataAnalysisModules:Module[]=[
+{id:'excel',title:'Excel pour l’analyse',subtitle:'Préparer, calculer et explorer des données métier',icon:'X',lessons:[
+make('ex1','Préparer et fiabiliser les données','3 h','Transformer un export brut en table d’analyse propre.','Une donnée exploitable est cohérente, typée, documentée et structurée en observations. La qualité en amont conditionne tous les indicateurs.',['Une ligne = une observation ; une colonne = une variable','Types, formats, valeurs manquantes et doublons','Tables structurées, validation et nettoyage','Références relatives, absolues et mixtes'],'Un export de commandes contient des dates en texte, des espaces parasites et des doublons de numéros de commande.','Nettoyez un fichier de ventes et documentez les règles appliquées.','Convertir les dates, SUPPRESPACE, supprimer les doublons après contrôle métier, standardiser les catégories et garder une copie source.','Profiler → nettoyer → typer → dédupliquer → valider → documenter.'),
+make('ex2','Formules et indicateurs de performance','4 h','Calculer des KPI fiables avec des formules maintenables.','Les fonctions conditionnelles et de recherche permettent de créer des indicateurs reproductibles et de relier plusieurs tables.',['SOMME.SI.ENS, NB.SI.ENS, MOYENNE.SI.ENS','SI, SI.CONDITIONS, ET, OU et SIERREUR','RECHERCHEX, INDEX/EQUIV et fonctions texte','Dates, écarts, taux et références absolues'],'CA = Quantité × Prix ; taux de marge = (CA − Coût) / CA ; panier moyen = CA / nombre de commandes.','Calculez CA, marge, panier moyen et CA par région sur un tableau de ventes.','Utiliser SOMME.SI.ENS pour les agrégats, RECHERCHEX pour les dimensions et vérifier les divisions par zéro.','Définir le KPI → choisir le grain → écrire la formule → tester sur quelques lignes → contrôler le total.'),
+make('ex3','Tableaux croisés et dashboard Excel','4 h','Créer une analyse interactive et communiquer les tendances.','Un TCD agrège les données selon plusieurs dimensions. Un tableau de bord hiérarchise les KPI et propose des filtres cohérents.',['TCD, regroupement de dates et champs calculés','Segments, chronologie et connexions de rapports','Graphiques adaptés à la comparaison et à la tendance','Mise en forme conditionnelle et design de dashboard'],'Dashboard commercial : CA, marge, évolution mensuelle, top produits et filtre par région.','Créez un tableau de bord commercial avec deux segments et trois KPI.','Nettoyer la source, créer les TCD, connecter les segments, ajouter titres/unités et tester les filtres.','Source propre → TCD → KPI → visualisations → filtres → contrôle et commentaire.')
+]},
+{id:'sheets',title:'Google Sheets',subtitle:'Collaboration, fonctions dynamiques et automatisation légère',icon:'G',lessons:[
+make('gs1','Fondamentaux et collaboration','2 h','Organiser un espace collaboratif sans perdre le contrôle des données.','Sheets facilite la coédition et le partage. Les droits, plages protégées et conventions évitent les erreurs collaboratives.',['Partage lecteur/commentateur/éditeur','Historique des versions et commentaires','Plages protégées, validation et filtres','Import CSV, formats régionaux et fonctions'],'Une équipe suit les prospects dans un fichier partagé avec une plage de saisie et des colonnes calculées protégées.','Créez un suivi de prospects avec listes déroulantes et droits adaptés.','Séparer saisie et calculs, protéger les formules, définir des validations et limiter le partage au besoin.','Créer le modèle → définir les rôles → protéger → tester la coédition → auditer les accès.'),
+make('gs2','Fonctions avancées et tableaux dynamiques','3 h','Analyser et combiner des plages avec les fonctions modernes.','Les fonctions matricielles et QUERY réduisent les manipulations manuelles et permettent des vues actualisées.',['FILTER, SORT, UNIQUE et ARRAYFORMULA','QUERY : select, where, group by, order by','IMPORTRANGE et gestion des autorisations','IFERROR, REGEX et fonctions de recherche'],'=QUERY(A1:F,"select C, sum(F) where A is not null group by C",1) agrège le montant par catégorie.','Construisez une vue filtrée des ventes par région et une synthèse par catégorie.','Valider les plages, autoriser IMPORTRANGE si utilisé et contrôler les en-têtes dans QUERY.','Importer → filtrer → transformer → agréger → vérifier les résultats.'),
+make('gs3','Apps Script et automatisation','3 h','Automatiser une tâche répétitive avec un script simple et sûr.','Apps Script exécute du JavaScript dans l’écosystème Google. Les déclencheurs doivent être documentés et respecter les autorisations.',['Éditeur Apps Script et services SpreadsheetApp','Lecture/écriture par plages plutôt que cellule par cellule','Menus personnalisés et déclencheurs','Autorisations, journaux et gestion des erreurs'],'Un menu « Archiver » copie les lignes clôturées dans une feuille historique puis les retire du suivi actif.','Concevez un script qui ajoute un horodatage lorsqu’un statut passe à « Validé ».','Tester sur une copie, limiter les plages, vérifier les autorisations et journaliser les erreurs.','Définir le déclencheur → lire les données → appliquer la règle → écrire en lot → tester.')
+]},
+{id:'sql',title:'SQL & bases de données',subtitle:'Interroger, joindre et agréger des données relationnelles',icon:'⌘',lessons:[
+make('sql1','Modèle relationnel et SELECT','3 h','Lire un schéma et extraire exactement les lignes nécessaires.','Une base relationnelle organise les données en tables liées par des clés. SQL décrit le résultat attendu plutôt que les étapes de calcul.',['Tables, lignes, colonnes et types','Clé primaire, clé étrangère et cardinalité','SELECT, DISTINCT, WHERE et ORDER BY','NULL, logique à trois valeurs et LIMIT'],'SELECT customer_id, order_date FROM orders WHERE status = \'paid\' ORDER BY order_date DESC;','Listez les commandes payées d’une période et expliquez le filtre utilisé.','Filtrer avec une borne de date explicite, choisir uniquement les colonnes utiles et trier de façon déterministe.','Comprendre le schéma → sélectionner → filtrer → trier → vérifier le volume.'),
+make('sql2','Jointures, agrégations et sous-requêtes','4 h','Combiner plusieurs tables sans multiplier ou perdre les lignes.','Les jointures relient les tables. Les agrégations changent le grain de sortie ; il faut vérifier la cardinalité avant de calculer.',['INNER, LEFT et FULL JOIN','GROUP BY, HAVING et fonctions agrégées','CASE WHEN, CTE et sous-requêtes','UNION et fonctions de fenêtre introductives'],'CA par client : JOIN orders/products, puis SUM(quantity * unit_price) GROUP BY customer_id.','Calculez le CA mensuel par région et identifiez les clients sans commande.','LEFT JOIN pour conserver les clients sans commande ; agréger au bon grain et gérer les valeurs NULL.','Définir le grain → joindre → filtrer → agréger → contrôler les doublons.'),
+make('sql3','SQL avancé et performance','4 h','Écrire des requêtes lisibles, robustes et efficaces.','Une requête performante limite les données lues et exploite les index. Le plan d’exécution révèle les scans, jointures et coûts.',['CTE, fonctions de fenêtre et classement','Index, sélectivité et plans EXPLAIN','Transactions, contraintes et vues','Qualité : tests de doublons, NULL et réconciliation'],'ROW_NUMBER() OVER(PARTITION BY customer_id ORDER BY order_date DESC) sélectionne la dernière commande par client.','Trouvez la dernière commande de chaque client et comparez le plan d’exécution avant/après index.','Utiliser une fenêtre avec partition et ordre, filtrer le rang, indexer les colonnes utiles et comparer les plans.','Formuler → expliquer → optimiser → tester → documenter.')
+]},
+{id:'python',title:'Python pour la Data Analysis',subtitle:'Pandas, exploration, visualisation et notebooks',icon:'Py',lessons:[
+make('py1','Python, environnement et Pandas','3 h','Charger un dataset et le manipuler de manière reproductible.','Python est un langage polyvalent. Pandas fournit des structures tabulaires et NumPy des opérations numériques vectorisées.',['Environnements, notebooks, variables et types','Listes, dictionnaires, fonctions et imports','DataFrame, Series, read_csv et read_excel','head, info, describe, dtypes et memory_usage'],'df = pd.read_csv("ventes.csv"); df.head(); df.info()','Chargez un CSV, inspectez les colonnes et identifiez les problèmes de types.','Vérifier séparateur, encodage, valeurs manquantes, types et granularité avant toute analyse.','Créer environnement → charger → profiler → typer → sauvegarder un notebook clair.'),
+make('py2','Nettoyage et exploration avec Pandas','4 h','Nettoyer et explorer un dataset en conservant la traçabilité.','Pandas permet de filtrer, grouper, fusionner et transformer des données. Les transformations doivent être explicites et testables.',['isna, fillna, dropna et duplicated','astype, to_datetime et chaînes de caractères','loc, query, groupby, agg et merge','Outliers, distributions et statistiques descriptives'],'df.groupby("region",as_index=False).agg(ca=("montant","sum"), commandes=("id","nunique"))','Nettoyez un dataset de ventes et produisez une synthèse par région et mois.','Documenter les règles de nettoyage, vérifier les clés de jointure et comparer les totaux avant/après.','Profiler → nettoyer → transformer → agréger → valider.'),
+make('py3','Visualisation et mini-projet analytique','4 h','Construire un récit analytique reproductible à partir de données réelles ou simulées.','Une visualisation doit répondre à une question. Un notebook de qualité sépare chargement, préparation, analyse et restitution.',['Matplotlib et Seaborn : choix des graphiques','Séries temporelles, catégories et distributions','Fonctions réutilisables et notebook lisible','Interprétation, limites et recommandations'],'Une courbe pour l’évolution mensuelle, des barres pour comparer les régions et un boxplot pour étudier la dispersion.','Réalisez une analyse des ventes avec trois graphiques et une recommandation métier.','Titres informatifs, axes/unités, légendes utiles, source et limites ; éviter les graphiques décoratifs.','Question → données → analyse → visualisation → conclusion → reproductibilité.')
+]},
+{id:'powerbi',title:'Power BI & Business Intelligence',subtitle:'Modèle de données, DAX et rapports décisionnels',icon:'BI',lessons:[
+make('bi1','Power Query et préparation des données','3 h','Importer et transformer des sources hétérogènes de façon reproductible.','Power Query applique des étapes de transformation réactualisables. Il faut contrôler les types, les clés et les erreurs dès l’import.',['Connecteurs Excel, CSV, dossiers et bases SQL','Étapes appliquées, types et paramètres','Fusionner, ajouter, pivoter et dépivoter','Actualisation, erreurs et query folding'],'Combiner chaque fichier mensuel d’un dossier puis normaliser les noms de colonnes.','Importez trois fichiers mensuels, nettoyez-les et combinez-les dans une table de faits.','Aligner les schémas, typer les colonnes, traiter les erreurs et vérifier le nombre de lignes chargé.','Connecter → profiler → transformer → combiner → charger → actualiser.'),
+make('bi2','Modèle en étoile et DAX','4 h','Construire un modèle analytique performant et calculer des mesures fiables.','Le modèle en étoile sépare faits et dimensions. DAX calcule selon le contexte de filtre et le contexte de ligne.',['Tables de faits/dimensions et relations 1-à-plusieurs','Clés, direction de filtre et table calendrier','Mesures vs colonnes calculées','CALCULATE, SUMX, DIVIDE, time intelligence'],'CA := SUMX(Ventes, Ventes[Quantité] * Ventes[Prix]); CA N-1 avec SAMEPERIODLASTYEAR sur calendrier.','Construisez un modèle ventes-produits-clients-calendrier et calculez CA, marge et évolution annuelle.','Créer une table calendrier continue, relations à sens unique, mesures explicites et DIVIDE pour gérer le zéro.','Définir le grain → modéliser → créer les mesures → tester les filtres → optimiser.'),
+make('bi3','Rapports, storytelling et déploiement','3 h','Créer un rapport lisible et le publier avec une gouvernance adaptée.','Un rapport BI transforme des mesures en décisions. La navigation, les interactions et les droits doivent servir les usages réels.',['Pages, filtres, drill-through et tooltips','Choix des visuels, hiérarchie et accessibilité','RLS, espaces de travail et actualisation planifiée','Performance Analyzer et optimisation'],'Une page direction affiche CA, marge, évolution et alertes ; une page détail permet le drill-through produit.','Concevez un rapport de direction avec navigation et sécurité par région.','Tester les rôles RLS, les interactions, la lisibilité mobile et l’actualisation avec les identifiants appropriés.','Définir l’audience → designer → tester → sécuriser → publier → monitorer.')
+]}
 ]
