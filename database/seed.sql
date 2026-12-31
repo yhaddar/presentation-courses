@@ -166,11 +166,11 @@ JOIN modules m ON m.id = s.module_id
 JOIN courses c ON c.id = m.course_id
 JOIN datasets d ON (
   (d.slug = 'uci-online-retail' AND (
-    (c.slug = 'data-analyst' AND s.session_number IN (1,2,3,5,6,7,8,9,10,11,12))
+    (c.slug = 'data-analyst' AND s.session_number IN (1,2,4,5,6,7,8,9,10,11,12))
     OR (c.slug = 'office' AND s.session_number IN (5,6,7,10,11,12))
   ))
   OR (d.slug = 'mef-social-indicators' AND (
-    (c.slug = 'data-analyst' AND s.session_number IN (4,10,12))
+    (c.slug = 'data-analyst' AND s.session_number IN (3,9,10,12))
     OR (c.slug = 'office' AND s.session_number IN (3,4,8,9))
   ))
   OR (d.slug = 'hcp-statistical-databases' AND (

@@ -1,13 +1,13 @@
 # Presentation Courses
 
-Two independent, locally runnable course platforms built with React, TypeScript and Vite.
+Two independent instructor-led course platforms built with React, TypeScript and Vite. Each course lasts three months and contains one taught session per week (12 sessions total).
 
 ## Office & Bureautique
-- Computer fundamentals, Word, Excel, PowerPoint and Access.
-- French-language beginner-to-advanced curriculum.
-- 24 lessons / 168 teaching slides, with concepts, commented demos, guided labs, independent exercises, explained corrections and reusable deliverables.
-- 36 hours of structured learning, with extra practice time allocated to Excel and Access.
-- Dedicated presentation mode with keyboard navigation, fullscreen and trainer notes.
+- Windows, Word, Excel, PowerPoint and Access.
+- 12 French-language sessions / 84 teaching slides.
+- Every session includes professional context, concepts, a commented demonstration, a guided workshop, independent exercises, explained corrections and a concrete deliverable.
+- Ten module-specific SVG illustrations across the two platforms.
+- Dedicated presentation mode with keyboard navigation, fullscreen, trainer notes and revealable corrections.
 
 ```bash
 cd office-course
@@ -15,12 +15,11 @@ npm install
 npm run dev
 ```
 
-## Data Analysis
+## Data Analyst
 - Excel, Google Sheets, SQL, Python and Power BI.
-- 15 lessons / 105 teaching slides across Excel, Google Sheets, SQL, Python and Power BI.
-- Progressive analyst curriculum with realistic business cases, data-quality checks, independent challenges and decision-focused deliverables.
-- Practical workshops, expected answers and trainer notes.
-- Dedicated presentation mode with keyboard navigation, fullscreen and trainer notes.
+- 12 French-language sessions / 84 teaching slides.
+- Real-data practice using the UCI Online Retail dataset and selected Moroccan public statistical sources, with source and scope limitations stated in the course material.
+- Dedicated presentation mode with keyboard navigation, fullscreen, trainer notes and revealable corrections.
 
 ```bash
 cd data-analysis-course
@@ -33,6 +32,6 @@ npm run dev
 - `Space`: next slide
 - `N`: show / hide trainer notes
 - `Esc`: exit presentation
-- Use the fullscreen control for projector / classroom delivery.
+- Use fullscreen for projector / classroom delivery.
 
-Each course is self-contained. Learner completion progress is saved in local browser storage. No backend or account is required.
+Each platform is self-contained. Instructor progress is saved in local browser storage. No backend or account is required to run the current front-end version.
