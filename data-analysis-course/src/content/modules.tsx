@@ -33,7 +33,8 @@ export const dataAnalysisModules:Module[]=[
         "challenge": "Repérer les erreurs d’un tableau mal construit : titres fusionnés, lignes vides au milieu, plusieurs informations dans une cellule, dates en texte et en-têtes répétés.",
         "correction": "Le tableau a un en-tête unique, aucune ligne vide interne, un type cohérent par colonne, des filtres opérationnels et une source conservée séparément.",
         "deliverable": "Classeur Excel avec onglets Lisez-moi, Données et Dictionnaire ; 20 lignes structurées et une checklist de contrôle.",
-        "notes": "Commencer par une démonstration lente de l’interface. Faire manipuler chaque apprenant : sélectionner une cellule, modifier une valeur, créer une feuille, enregistrer et retrouver le fichier."
+        "notes": "Commencer par une démonstration lente de l’interface. Faire manipuler chaque apprenant : sélectionner une cellule, modifier une valeur, créer une feuille, enregistrer et retrouver le fichier.",
+        "image": "/illustrations/excel-foundations.svg"
       },
       {
         "id": "da02",
@@ -48,7 +49,8 @@ export const dataAnalysisModules:Module[]=[
         "challenge": "Une formule donne un résultat différent après recopie horizontale. Diagnostiquer les références relatives/absolues et corriger avec F4.",
         "correction": "Les paramètres fixes sont absolus, les lignes de données restent relatives, les formules sont cohérentes sur toutes les lignes et les totaux concordent avec un contrôle manuel.",
         "deliverable": "Classeur de facturation avec formules documentées, paramètres séparés et zone de contrôle des totaux.",
-        "notes": "Ne pas donner la formule toute faite immédiatement. Faire prédire comment A1 évolue après recopie et utiliser F4 pour montrer les quatre états de référence."
+        "notes": "Ne pas donner la formule toute faite immédiatement. Faire prédire comment A1 évolue après recopie et utiliser F4 pour montrer les quatre états de référence.",
+        "image": "/illustrations/excel-formulas.svg"
       },
       {
         "id": "da03",
@@ -63,7 +65,8 @@ export const dataAnalysisModules:Module[]=[
         "challenge": "Différencier NB et NBVAL ; éviter les recherches approximatives involontaires ; traiter les espaces invisibles ; expliquer le résultat quand une clé n’existe pas.",
         "correction": "Les critères sont explicites, les plages ont la même taille, les recherches renvoient la bonne ligne et les erreurs sont gérées sans masquer un problème de données.",
         "deliverable": "Classeur de reporting avec au moins 12 fonctions, un dictionnaire des formules et des tests sur cas normaux et cas limites.",
-        "notes": "Construire les formules étape par étape. Faire lire la formule à voix haute comme une phrase et comparer résultat attendu/résultat réel."
+        "notes": "Construire les formules étape par étape. Faire lire la formule à voix haute comme une phrase et comparer résultat attendu/résultat réel.",
+        "image": "/illustrations/excel-functions.svg"
       },
       {
         "id": "da04",
@@ -78,7 +81,8 @@ export const dataAnalysisModules:Module[]=[
         "challenge": "Détecter un doublon réel sans supprimer deux lignes légitimes ; choisir un graphique lisible ; éviter de mélanger les annulations avec les ventes ; rendre l’import actualisable.",
         "correction": "Les règles de nettoyage sont écrites, les totaux sont réconciliés, les segments pilotent les bons visuels et l’actualisation ne nécessite pas de reconstruire le rapport.",
         "deliverable": "Projet Excel final : fichier source, journal de nettoyage, table préparée, TCD, dashboard interactif et note de synthèse avec trois constats.",
-        "notes": "Faire commencer par une question métier, pas par le graphique. Évaluer la fiabilité des chiffres avant le design. Terminer par une présentation orale courte du dashboard."
+        "notes": "Faire commencer par une question métier, pas par le graphique. Évaluer la fiabilité des chiffres avant le design. Terminer par une présentation orale courte du dashboard.",
+        "image": "/illustrations/excel-dashboard.svg"
       }
     ]
   },
