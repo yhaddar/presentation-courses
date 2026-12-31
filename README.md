@@ -1,37 +1,48 @@
-# Presentation Courses
+# Presentation Courses — Workspace
 
-Two independent instructor-led course platforms built with React, TypeScript and Vite. Each course lasts three months and contains one taught session per week (12 sessions total).
+Two separate instructor-led training platforms, managed from one repository and one root command.
 
-## Office & Bureautique
-- Windows, Word, Excel, PowerPoint and Access.
-- 12 French-language sessions / 84 teaching slides.
-- Every session includes professional context, concepts, a commented demonstration, a guided workshop, independent exercises, explained corrections and a concrete deliverable.
-- Ten module-specific SVG illustrations across the two platforms.
-- Dedicated presentation mode with keyboard navigation, fullscreen, trainer notes and revealable corrections.
+## Course folders
+- `office-course/` — Windows, Word, Excel, PowerPoint and Access (12 weekly sessions).
+- `data-analysis-course/` — Excel, Google Sheets, SQL, Python and Power BI (12 weekly sessions).
+- `database/` — PostgreSQL schema and seed data (prepared; not connected to the front-end runtime yet).
+- `data/` — dataset acquisition notes. Raw data files are not committed.
+- `docs/` — content model and real-data source catalogue.
+- `scripts/` — workspace launch/build scripts and dataset acquisition helper.
 
+## First-time setup (run from repository root)
 ```bash
-cd office-course
-npm install
-npm run dev
+npm install --prefix office-course
+npm install --prefix data-analysis-course
 ```
 
-## Data Analyst
-- Excel, Google Sheets, SQL, Python and Power BI.
-- 12 French-language sessions / 84 teaching slides.
-- Exercises are designed around the UCI Online Retail source and selected Moroccan public statistical catalogues; source acquisition instructions and provenance requirements are documented separately. Raw datasets are not bundled in this commit.
-- Dedicated presentation mode with keyboard navigation, fullscreen, trainer notes and revealable corrections.
-
+## Run both platforms together
 ```bash
-cd data-analysis-course
-npm install
-npm run dev
+npm run dev:all
 ```
+- Office & Bureautique: http://localhost:5173
+- Data Analyst: http://localhost:5174
+
+Stop both with `Ctrl+C`.
+
+## Run one platform
+```bash
+npm run dev:office
+npm run dev:data
+```
+
+## Build and verify both
+```bash
+npm run build:all
+```
+
+Or use `npm run build:office` / `npm run build:data`. No root-level `npm install` is needed; each app retains its own dependencies and lockfile. Generated dependencies, Vite caches and build outputs are ignored by Git.
 
 ## Presentation controls
 - `←` / `→`: previous / next slide
 - `Space`: next slide
-- `N`: show / hide trainer notes
+- `N`: show / hide instructor notes
 - `Esc`: exit presentation
-- Use fullscreen for projector / classroom delivery.
+- Use fullscreen when projecting in class.
 
-Each platform is self-contained. Instructor progress is saved in local browser storage. No backend or account is required to run the current front-end version.
+Both apps currently run independently as front-end projects. PostgreSQL schema and seed scripts are prepared, but database deployment/integration remains a separate step.

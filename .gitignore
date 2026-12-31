@@ -1,10 +1,20 @@
+# Dependencies
 node_modules/
 **/node_modules/
+
+# Build output and tool caches
 dist/
 **/dist/
 .vite/
 **/.vite/
 *.tsbuildinfo
-.DS_Store
+
+# Local environment and OS files
 .env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+
+# Acquired raw datasets
 data/raw/
