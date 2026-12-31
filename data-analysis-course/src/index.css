@@ -30,3 +30,145 @@ button:focus-visible{outline:3px solid #80aef0;outline-offset:3px}
 @media(max-width:900px){.presentation-pro .presentation-topbar{padding:0 16px;gap:10px}.presentation-top-meta{display:none}.presentation-pro .presentation-workspace{padding:20px}.presentation-pro .slide-frame{aspect-ratio:auto;min-height:0;max-height:none}.presentation-pro .slide-content{padding:35px 34px 22px}.presentation-pro .slide-content h1{font-size:clamp(29px,5vw,43px)}.presentation-pro .keyboard-hint{display:none}.presentation-pro .overview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.presentation-pro .presentation-topbar{height:auto;min-height:64px;flex-wrap:wrap;padding:10px 12px}.presentation-brand{min-width:0;flex:1}.presentation-brand small{max-width:145px}.presentation-pro .presentation-topbar nav{gap:4px}.presentation-pro .presentation-topbar nav button{height:33px;padding:0 8px;font-size:10px}.presentation-pro .presentation-topbar nav button span{display:none}.presentation-pro .presentation-topbar nav .presentation-close{width:32px}.presentation-pro .presentation-workspace{padding:12px;align-items:flex-start}.presentation-pro .slide-content{padding:26px 20px 20px}.presentation-pro .slide-content h1{font-size:30px;letter-spacing:-.8px;margin:20px 0 12px}.presentation-pro .slide-lead{font-size:14px}.presentation-pro .slide-points{grid-template-columns:1fr;gap:8px;margin:18px 0}.presentation-pro .slide-points li{font-size:12px;padding:11px}.presentation-pro .slide-footer{padding:0 20px}.presentation-pro .presentation-controls{height:65px;min-height:65px;padding:0 13px;gap:12px}.presentation-pro .control-actions button{width:35px;height:34px}.presentation-pro .overview-grid{grid-template-columns:1fr}.presentation-pro .presenter-panel{inset:10px;width:auto}.presentation-pro .overview-backdrop{padding:10px}}
 .presentation-pro:fullscreen{width:100vw;height:100vh}.presentation-pro:fullscreen .slide-frame{max-height:calc(100vh - 190px)}
+
+/* True edge-to-edge presentation: one viewport, no slide or page scrolling */
+html:has(.presentation-pro),
+body:has(.presentation-pro),
+body:has(.presentation-pro) #root {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  overflow: hidden !important;
+}
+.presentation-pro {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+.presentation-pro .presentation-topbar {
+  flex: 0 0 64px;
+  height: 64px;
+  min-height: 64px;
+}
+.presentation-pro .presentation-workspace {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+}
+.presentation-pro .presentation-canvas {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+}
+.presentation-pro .slide-frame {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  min-height: 0;
+  aspect-ratio: auto;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.presentation-pro .slide-content {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(16px, 3.2vh, 42px) clamp(22px, 7vw, 104px) 16px;
+  gap: clamp(5px, 1.1vh, 13px);
+}
+.presentation-pro .slide-content h1 {
+  font-size: clamp(23px, 3.5vw, 50px);
+  line-height: 1.06;
+  margin: clamp(7px, 1.5vh, 18px) 0;
+}
+.presentation-pro .slide-lead {
+  font-size: clamp(12px, 1.15vw, 17px);
+  line-height: 1.45;
+  margin: 0;
+}
+.presentation-pro .slide-illustration {
+  width: 100%;
+  height: auto;
+  max-height: 19vh;
+  min-height: 0;
+  margin: 4px auto;
+  object-fit: contain;
+}
+.presentation-pro .slide-points {
+  gap: clamp(5px, .8vh, 10px);
+  margin: clamp(7px, 1.3vh, 15px) 0;
+}
+.presentation-pro .slide-points li {
+  padding: clamp(7px, 1vh, 12px);
+  font-size: clamp(10px, .95vw, 13px);
+  line-height: 1.35;
+}
+.presentation-pro .slide-callout {
+  padding: clamp(8px, 1.1vh, 13px) clamp(11px, 1.5vw, 18px);
+  margin-top: clamp(4px, .7vh, 8px);
+}
+.presentation-pro .slide-callout p {
+  font-size: clamp(10px, .95vw, 13px);
+  line-height: 1.4;
+  margin-top: 5px;
+}
+.presentation-pro .slide-callout details {
+  font-size: clamp(10px, .9vw, 12px);
+}
+.presentation-pro .slide-footer {
+  flex: 0 0 38px;
+  height: 38px;
+  min-height: 38px;
+}
+.presentation-pro .presentation-controls {
+  flex: 0 0 64px;
+  height: 64px;
+  min-height: 64px;
+}
+.presentation-pro .presenter-panel {
+  top: 78px;
+  bottom: 76px;
+}
+.presentation-pro .overview-backdrop {
+  position: fixed;
+}
+.presentation-pro:fullscreen {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+}
+.presentation-pro:fullscreen .slide-frame {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+}
+
+/* Compact layouts for short desktop viewports */
+@media (max-height: 760px) and (min-width: 901px) {
+  .presentation-pro .presentation-topbar { flex-basis: 54px; height: 54px; min-height: 54px; }
+  .presentation-pro .presentation-controls { flex-basis: 54px; height: 54px; min-height: 54px; }
+  .presentation-pro .slide-footer { flex-basis: 30px; height: 30px; min-height: 30px; }
+  .presentation-pro .slide-content { padding-top: 10px; padding-bottom: 8px; gap: 4px; }
+  .presentation-pro .slide-content h1 { font-size: clamp(21px, 3vw, 40px); margin: 5px 0; }
+  .presentation-pro .slide-illustration { max-height: 14vh; }
+  .presentation-pro .slide-points { margin: 5px 0; gap: 4px; }
+  .presentation-pro .slide-points li { padding: 6px 8px; }
+}
