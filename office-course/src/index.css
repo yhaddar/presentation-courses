@@ -201,3 +201,51 @@ body:has(.presentation-pro) #root {
  .presentation-pro .slide-points { grid-template-columns:1fr; }
  .presentation-pro .presentation-controls { min-height:60px; height:60px; }
 }
+
+/* FINAL FIX: the presentation is mounted inside .shell, so generic .shell main
+   layout rules must not constrain the presentation workspace. */
+html:has(.presentation-pro), body:has(.presentation-pro), body:has(.presentation-pro) #root {
+  width:100% !important; height:100% !important; min-width:0 !important;
+  min-height:0 !important; margin:0 !important; padding:0 !important;
+  overflow:hidden !important;
+}
+.presentation-pro {
+  position:fixed !important; inset:0 !important;
+  display:flex !important; flex-direction:column !important;
+  width:100vw !important; max-width:none !important;
+  height:100vh !important; height:100dvh !important;
+  min-width:0 !important; min-height:0 !important;
+  margin:0 !important; padding:0 !important; overflow:hidden !important;
+}
+.presentation-pro > .presentation-topbar,
+.presentation-pro > .presentation-controls {
+  position:relative !important; inset:auto !important;
+  flex:0 0 auto !important; width:100% !important; max-width:none !important;
+  margin:0 !important; box-sizing:border-box !important;
+}
+.presentation-pro > .presentation-workspace {
+  position:relative !important; inset:auto !important;
+  display:flex !important; flex:1 1 0 !important;
+  width:100% !important; max-width:none !important;
+  height:auto !important; min-width:0 !important; min-height:0 !important;
+  margin:0 !important; padding:0 !important;
+  overflow:hidden !important; box-sizing:border-box !important;
+  align-items:stretch !important; justify-content:stretch !important;
+}
+.presentation-pro > .presentation-workspace > .presentation-canvas {
+  display:flex !important; flex:1 1 0 !important;
+  width:100% !important; max-width:none !important;
+  height:100% !important; max-height:none !important;
+  min-width:0 !important; min-height:0 !important;
+  margin:0 !important; padding:0 !important;
+  align-items:stretch !important; justify-content:stretch !important;
+}
+.presentation-pro .slide-frame {
+  display:flex !important; flex:1 1 0 !important;
+  width:100% !important; max-width:none !important;
+  height:100% !important; max-height:none !important;
+  min-width:0 !important; min-height:0 !important;
+  aspect-ratio:auto !important; margin:0 !important;
+  border:0 !important; border-radius:0 !important; box-shadow:none !important;
+}
+.presentation-pro .slide-content { min-width:0 !important; min-height:0 !important; overflow:hidden !important; }
