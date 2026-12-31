@@ -5,7 +5,8 @@ Two independent, locally runnable course platforms built with React, TypeScript 
 ## Office & Bureautique
 - Computer fundamentals, Word, Excel, PowerPoint and Access.
 - French-language beginner-to-advanced curriculum.
-- Practical workshops, exercises and correction notes.
+- 24 lessons / 168 teaching slides, with concepts, commented demos, guided labs, independent exercises, explained corrections and reusable deliverables.
+- 36 hours of structured learning, with extra practice time allocated to Excel and Access.
 - Dedicated presentation mode with keyboard navigation, fullscreen and trainer notes.
 
 ```bash
@@ -16,7 +17,8 @@ npm run dev
 
 ## Data Analysis
 - Excel, Google Sheets, SQL, Python and Power BI.
-- Progressive analyst curriculum with realistic business cases.
+- 15 lessons / 105 teaching slides across Excel, Google Sheets, SQL, Python and Power BI.
+- Progressive analyst curriculum with realistic business cases, data-quality checks, independent challenges and decision-focused deliverables.
 - Practical workshops, expected answers and trainer notes.
 - Dedicated presentation mode with keyboard navigation, fullscreen and trainer notes.
 
