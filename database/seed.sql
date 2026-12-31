@@ -88,8 +88,8 @@ VALUES
   'Historical fixed dataset',
   'XLSX',
   '{"rows":541909,"variables":8,"fields":["InvoiceNo","StockCode","Description","Quantity","InvoiceDate","UnitPrice","CustomerID","Country"],"notes":"Historical UK retail data; not Moroccan or current. Preserve missing values, duplicates, cancellations and negative quantities for data-quality lessons."}'::jsonb,
-  'verified',
-  CURRENT_DATE
+  'needs_review',
+  NULL
 ),
 (
   'mef-social-indicators',
