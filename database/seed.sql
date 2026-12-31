@@ -37,30 +37,30 @@ SELECT m.id, v.session_number, v.title, v.summary, v.objectives::jsonb, 'draft'
 FROM modules m
 JOIN courses c ON c.id = m.course_id
 JOIN (VALUES
-  ('data-analyst','excel',1,'Introduction à la Data Analysis & Excel Fundamentals','Découvrir le rôle de l’analyste et structurer un jeu de transactions réel.','["Comprendre le cycle d’analyse","Identifier les types de données","Explorer le fichier UCI Online Retail"]'),
-  ('data-analyst','excel',2,'Excel Formulas & Data Cleaning','Nettoyer les données et calculer des indicateurs commerciaux.','["Utiliser les références et fonctions","Traiter les valeurs manquantes et doublons","Calculer des indicateurs vérifiables"]'),
-  ('data-analyst','excel',3,'Excel PivotTables & Dashboard','Analyser les ventes et construire un tableau de bord.','["Créer des tableaux croisés dynamiques","Choisir des visualisations adaptées","Présenter des conclusions sourcées"]'),
-  ('data-analyst','sheets',4,'Google Sheets for Collaborative Analysis','Importer et analyser des indicateurs sociaux marocains.','["Importer un fichier XLSX réel","Utiliser QUERY et FILTER","Partager un rapport collaboratif"]'),
-  ('data-analyst','sql',5,'SQL Fundamentals','Interroger les transactions et comprendre le modèle relationnel.','["Comprendre tables et clés","Écrire SELECT et WHERE","Agrégations et GROUP BY"]'),
-  ('data-analyst','sql',6,'SQL Joins & Advanced Analysis','Relier les tables et répondre à des questions métier.','["Construire des JOIN","Utiliser CTE et sous-requêtes","Analyser les ventes par client et produit"]'),
-  ('data-analyst','python',7,'Python Fundamentals for Analysts','Préparer l’environnement et manipuler les fichiers de données.','["Utiliser Jupyter","Lire CSV et Excel","Écrire fonctions et traitements simples"]'),
-  ('data-analyst','python',8,'NumPy & Pandas Data Preparation','Préparer et transformer un jeu de données réel.','["Manipuler DataFrames","Nettoyer les valeurs manquantes","Fusionner et agréger des données"]'),
-  ('data-analyst','python',9,'Exploratory Data Analysis & Visualization','Explorer les tendances, anomalies et relations.','["Calculer statistiques descriptives","Détecter valeurs atypiques","Créer et interpréter graphiques"]'),
-  ('data-analyst','power-bi',10,'Power BI & Power Query','Importer et transformer plusieurs sources.','["Importer Excel et CSV","Transformer dans Power Query","Documenter les transformations"]'),
-  ('data-analyst','power-bi',11,'Data Modeling & DAX','Construire un modèle analytique et ses mesures.','["Créer modèle en étoile","Définir relations","Créer mesures DAX et KPI"]'),
-  ('data-analyst','power-bi',12,'Final BI Project & Data Storytelling','Présenter une analyse complète et ses limites.','["Construire un rapport interactif","Valider les chiffres","Présenter des recommandations appuyées par les données"]'),
-  ('office','windows',1,'Environnement informatique & Windows','Organiser un environnement de travail et gérer les fichiers.','["Comprendre fichiers et extensions","Organiser dossiers et sauvegardes","Utiliser les outils Windows"]'),
-  ('office','word',2,'Word Fundamentals','Créer des documents professionnels structurés.','["Mettre en forme textes et paragraphes","Gérer pages, tableaux et images","Exporter et imprimer un document"]'),
-  ('office','word',3,'Word Advanced & Professional Reports','Créer des rapports longs et automatiser la correspondance.','["Utiliser styles et table des matières","Créer publipostage","Gérer révisions et modèles"]'),
-  ('office','excel',4,'Excel Fundamentals','Structurer des données et utiliser les calculs essentiels.','["Créer tableaux structurés","Utiliser références de cellules","Construire formules de base"]'),
-  ('office','excel',5,'Excel Functions','Automatiser les calculs avec des fonctions adaptées.','["Utiliser fonctions logiques","Effectuer recherches et correspondances","Traiter texte et dates"]'),
-  ('office','excel',6,'Excel Data Management & Analysis','Nettoyer, filtrer et analyser des données réelles.','["Valider et nettoyer données","Créer tableaux croisés dynamiques","Interpréter résultats"]'),
-  ('office','excel',7,'Excel Dashboards & Reporting','Créer un tableau de bord de suivi professionnel.','["Calculer KPI","Créer graphiques interactifs","Actualiser un rapport avec Power Query"]'),
-  ('office','powerpoint',8,'PowerPoint Design Fundamentals','Concevoir une présentation claire à partir de données sourcées.','["Structurer un récit","Utiliser thèmes et masques","Créer graphiques et visuels lisibles"]'),
-  ('office','powerpoint',9,'PowerPoint Advanced & Delivery','Préparer une présentation professionnelle et la présenter.','["Utiliser animations avec sobriété","Créer navigation et médias","Exporter et présenter un support"]'),
-  ('office','access',10,'Access Database Fundamentals','Concevoir une base relationnelle à partir de transactions réelles.','["Créer tables et champs","Définir clés primaires et étrangères","Établir relations et intégrité"]'),
-  ('office','access',11,'Access Queries & Forms','Interroger la base et créer des interfaces de saisie.','["Créer requêtes de sélection","Filtrer et calculer","Construire formulaires et sous-formulaires"]'),
-  ('office','access',12,'Access Reports & Integrated Project','Produire des rapports et finaliser une application de gestion.','["Créer rapports groupés","Automatiser tâches simples","Tester et documenter la base"]')
+  ('data-analyst','excel',1,'Excel : démarche analytique et préparation des données','Découvrir le rôle de l’analyste et structurer un jeu de transactions réel.','["Comprendre le cycle d’analyse","Identifier les types de données","Explorer le fichier UCI Online Retail"]'),
+  ('data-analyst','excel',2,'Excel : formules, KPI et tableau de bord','Nettoyer les données et calculer des indicateurs commerciaux.','["Utiliser les références et fonctions","Traiter les valeurs manquantes et doublons","Calculer des indicateurs vérifiables"]'),
+  ('data-analyst','sheets',3,'Google Sheets : analyse collaborative et fonctions dynamiques','Analyser les ventes et construire un tableau de bord.','["Créer des tableaux croisés dynamiques","Choisir des visualisations adaptées","Présenter des conclusions sourcées"]'),
+  ('data-analyst','sql',4,'SQL : modèle relationnel et requêtes fondamentales','Importer et analyser des indicateurs sociaux marocains.','["Importer un fichier XLSX réel","Utiliser QUERY et FILTER","Partager un rapport collaboratif"]'),
+  ('data-analyst','sql',5,'SQL : jointures, agrégations et analyses métier','Interroger les transactions et comprendre le modèle relationnel.','["Comprendre tables et clés","Écrire SELECT et WHERE","Agrégations et GROUP BY"]'),
+  ('data-analyst','python',6,'Python : environnement, syntaxe et notebooks','Relier les tables et répondre à des questions métier.','["Construire des JOIN","Utiliser CTE et sous-requêtes","Analyser les ventes par client et produit"]'),
+  ('data-analyst','python',7,'Pandas : nettoyage, transformation et préparation','Préparer l’environnement et manipuler les fichiers de données.','["Utiliser Jupyter","Lire CSV et Excel","Écrire fonctions et traitements simples"]'),
+  ('data-analyst','python',8,'Analyse exploratoire, statistiques et visualisation Python','Préparer et transformer un jeu de données réel.','["Manipuler DataFrames","Nettoyer les valeurs manquantes","Fusionner et agréger des données"]'),
+  ('data-analyst','power-bi',9,'Power BI : connexion et préparation avec Power Query','Explorer les tendances, anomalies et relations.','["Calculer statistiques descriptives","Détecter valeurs atypiques","Créer et interpréter graphiques"]'),
+  ('data-analyst','power-bi',10,'Modèle en étoile et relations analytiques','Importer et transformer plusieurs sources.','["Importer Excel et CSV","Transformer dans Power Query","Documenter les transformations"]'),
+  ('data-analyst','power-bi',11,'DAX : mesures, contexte et indicateurs','Construire un modèle analytique et ses mesures.','["Créer modèle en étoile","Définir relations","Créer mesures DAX et KPI"]'),
+  ('data-analyst','power-bi',12,'Projet final : dashboard décisionnel et storytelling','Présenter une analyse complète et ses limites.','["Construire un rapport interactif","Valider les chiffres","Présenter des recommandations appuyées par les données"]'),
+  ('office','windows',1,'Windows : environnement et gestion des fichiers','Organiser un environnement de travail et gérer les fichiers.','["Comprendre fichiers et extensions","Organiser dossiers et sauvegardes","Utiliser les outils Windows"]'),
+  ('office','word',3,'Word : créer des documents professionnels','Créer des documents professionnels structurés.','["Mettre en forme textes et paragraphes","Gérer pages, tableaux et images","Exporter et imprimer un document"]'),
+  ('office','word',4,'Word avancé : rapports longs et publipostage','Créer des rapports longs et automatiser la correspondance.','["Utiliser styles et table des matières","Créer publipostage","Gérer révisions et modèles"]'),
+  ('office','excel',5,'Excel : structurer les données et maîtriser les bases','Structurer des données et utiliser les calculs essentiels.','["Créer tableaux structurés","Utiliser références de cellules","Construire formules de base"]'),
+  ('office','excel',6,'Excel : formules et fonctions professionnelles','Automatiser les calculs avec des fonctions adaptées.','["Utiliser fonctions logiques","Effectuer recherches et correspondances","Traiter texte et dates"]'),
+  ('office','excel',7,'Excel avancé : TCD, graphiques et tableau de bord','Nettoyer, filtrer et analyser des données réelles.','["Valider et nettoyer données","Créer tableaux croisés dynamiques","Interpréter résultats"]'),
+  ('office','powerpoint',8,'PowerPoint : structurer et concevoir une présentation','Créer un tableau de bord de suivi professionnel.','["Calculer KPI","Créer graphiques interactifs","Actualiser un rapport avec Power Query"]'),
+  ('office','powerpoint',8,'PowerPoint : structurer et concevoir une présentation','Concevoir une présentation claire à partir de données sourcées.','["Structurer un récit","Utiliser thèmes et masques","Créer graphiques et visuels lisibles"]'),
+  ('office','powerpoint',9,'PowerPoint avancé : masques, médias et présentation','Préparer une présentation professionnelle et la présenter.','["Utiliser animations avec sobriété","Créer navigation et médias","Exporter et présenter un support"]'),
+  ('office','access',10,'Access : modéliser une base relationnelle','Concevoir une base relationnelle à partir de transactions réelles.','["Créer tables et champs","Définir clés primaires et étrangères","Établir relations et intégrité"]'),
+  ('office','access',11,'Access : tables, requêtes SQL et formulaires','Interroger la base et créer des interfaces de saisie.','["Créer requêtes de sélection","Filtrer et calculer","Construire formulaires et sous-formulaires"]'),
+  ('office','access',12,'Access : états, automatisation et projet intégré','Produire des rapports et finaliser une application de gestion.','["Créer rapports groupés","Automatiser tâches simples","Tester et documenter la base"]')
 ) AS v(course_slug, module_slug, session_number, title, summary, objectives)
 ON c.slug = v.course_slug AND m.slug = v.module_slug
 ON CONFLICT (module_id, session_number) DO UPDATE SET
@@ -167,15 +167,15 @@ JOIN courses c ON c.id = m.course_id
 JOIN datasets d ON (
   (d.slug = 'uci-online-retail' AND (
     (c.slug = 'data-analyst' AND s.session_number IN (1,2,3,5,6,7,8,9,10,11,12))
-    OR (c.slug = 'office' AND s.session_number IN (4,5,6,7,10,11,12))
+    OR (c.slug = 'office' AND s.session_number IN (5,6,7,10,11,12))
   ))
   OR (d.slug = 'mef-social-indicators' AND (
     (c.slug = 'data-analyst' AND s.session_number IN (4,10,12))
-    OR (c.slug = 'office' AND s.session_number IN (2,3,6,7,8,9))
+    OR (c.slug = 'office' AND s.session_number IN (3,4,8,9))
   ))
   OR (d.slug = 'hcp-statistical-databases' AND (
     (c.slug = 'data-analyst' AND s.session_number IN (7,9,10,12))
-    OR (c.slug = 'office' AND s.session_number IN (2,3,8,9))
+    OR (c.slug = 'office' AND s.session_number IN (3,4,8,9))
   ))
   OR (d.slug = 'world-bank-wdi-morocco' AND c.slug = 'data-analyst' AND s.session_number IN (7,9,10,12))
 )
