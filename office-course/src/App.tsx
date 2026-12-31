@@ -1,4 +1,4 @@
-import React,{useMemo,useState} from 'react'
+import {useMemo,useState} from 'react'
 import {officeModules,type Lesson} from './content/modules'
 import {PresentationMode} from './components/presentation/presentation-mode'
 import './index.css'
