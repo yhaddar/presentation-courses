@@ -1,4 +1,4 @@
-import React,{useEffect,useState} from 'react'
+import {useEffect,useState} from 'react'
 type Slide={kicker:string;title:string;body:string;bullets:string[];example:string;task:string;answer:string;notes:string}
 export function PresentationMode({title,slides,onClose}:{title:string;slides:Slide[];onClose:()=>void}){
  const [n,setN]=useState(0),[notes,setNotes]=useState(false),[visible,setVisible]=useState(true),s=slides[n]
