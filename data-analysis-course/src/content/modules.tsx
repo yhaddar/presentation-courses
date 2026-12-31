@@ -12,4 +12,230 @@ const buildSlides=(s:SessionSeed,image:string):Slide[]=>[
 {kicker:'06 · CORRIGÉ & CONTRÔLE QUALITÉ',title:'Comprendre et valider le résultat',body:s.correction,bullets:['Comparer les résultats et expliquer les écarts','Tester les valeurs limites et les cas particuliers','Vérifier la cohérence avec la question initiale'],example:s.example,task:'Quel contrôle indépendant permettrait de détecter une erreur silencieuse dans votre résultat ?',answer:s.correction,notes:'Demander aux apprenants de présenter leurs contrôles avant de montrer le corrigé.',image},
 {kicker:'07 · LIVRABLE PROFESSIONNEL',title:'Restitution et transfert',body:s.deliverable,bullets:['Présenter le besoin, la méthode et le résultat','Citer la source, le périmètre et les limites','Proposer une suite ou une décision justifiée'],example:s.example,task:'Présentez votre production en 90 secondes : besoin, méthode, résultat, contrôle, limite et recommandation.',answer:'Le livrable doit être compréhensible, vérifiable, réutilisable et cohérent avec les données réellement disponibles.',notes:'Évaluer exactitude, reproductibilité, clarté et pertinence métier. Faire formuler une amélioration possible.',image}
 ]
-export const dataAnalysisModules:Module[]=[{"id":"excel","title":"Excel pour l’analyse","subtitle":"Préparer, calculer et analyser les ventes","icon":"X","image":"/illustrations/excel.svg","lessons":[{"id":"da01","title":"Découvrir la démarche analytique et préparer les données","duration":"Séance 1","objective":"Passer d’un export transactionnel à une table fiable, documentée et exploitable.","context":"Un responsable commercial veut comprendre les ventes sans confondre lignes de facture, commandes et clients.","concepts":"Grain d’une ligne ; dimensions et mesures ; types de données ; valeurs manquantes ; doublons ; annulations ; traçabilité de la source.","workflow":"Importer Online Retail, convertir InvoiceDate en date, vérifier Quantity et UnitPrice, repérer InvoiceNo commençant par C, puis profiler CustomerID manquants.","example":"Dans Online Retail, une ligne représente un article sur une facture ; une facture peut donc contenir plusieurs lignes. Le montant de ligne se calcule par Quantity × UnitPrice.","lab":"Créer une copie de travail, convertir la plage en tableau, identifier les types, filtrer les valeurs négatives et documenter les cas à conserver ou exclure selon la question.","challenge":"Un fichier de ventes contient dates en texte, CustomerID vides et factures annulées. Préparez une version d’analyse sans détruire la source.","correction":"La source brute reste intacte. Les dates sont typées, les montants calculés, les annulations sont identifiées et non supprimées sans justification ; les valeurs manquantes sont quantifiées.","deliverable":"Livrer un classeur avec onglets Source_brute, Analyse, Dictionnaire et Journal_nettoyage ; expliquer le grain et trois limites.","notes":"Montrer d’abord une ligne réelle puis demander ce qu’elle représente. Faire distinguer ligne de transaction, facture et client."},{"id":"da02","title":"Formules, KPI et tableau de bord Excel","duration":"Séance 2","objective":"Calculer des indicateurs reproductibles et construire une synthèse filtrable.","context":"La direction demande le chiffre d’affaires, le nombre de factures, le panier moyen et les ventes par pays et par mois.","concepts":"Tables structurées ; références absolues ; SOMME.SI.ENS ; NB.SI.ENS ; RECHERCHEX ; dates ; TCD ; segments ; graphiques ; contrôle des KPI.","workflow":"Créer MontantLigne = Quantité × Prix unitaire. Exclure les annulations uniquement pour le KPI défini ; compter les factures distinctes et non les lignes.","example":"Ajouter une colonne calculée, construire des KPI, créer un TCD par mois et pays, connecter des segments, puis vérifier un total sur un échantillon manuel.","lab":"Construisez un dashboard qui compare chiffre d’affaires, factures, panier moyen et top 10 pays. Ajoutez un filtre année/mois.","challenge":"Utiliser un identifiant de facture distinct ; ne pas additionner les lignes comme s’il s’agissait de commandes ; afficher devise, période, source et règle d’exclusion.","correction":"Les KPI sont définis avec numérateur, dénominateur, période et filtre. Les totaux concordent avec la table source filtrée et les segments agissent sur les bons visuels.","deliverable":"Livrer un dashboard Excel actualisable avec 4 KPI, 3 visuels, filtres et une note méthodologique.","notes":"Faire expliquer pourquoi COUNT des lignes n’est pas le nombre de factures. Tester les filtres devant le groupe."}]},{"id":"sheets","title":"Google Sheets","subtitle":"Collaboration et analyse partagée","icon":"G","image":"/illustrations/sheets.svg","lessons":[{"id":"da03","title":"Google Sheets : analyse collaborative et fonctions dynamiques","duration":"Séance 1","objective":"Créer un reporting partagé qui se met à jour sans multiplier les copies.","context":"Une équipe suit des indicateurs sociaux marocains et doit partager une synthèse avec plusieurs contributeurs.","concepts":"Import XLSX/CSV ; paramètres régionaux ; FILTER ; SORT ; UNIQUE ; QUERY ; IMPORTRANGE ; protections ; validation ; commentaires et historique.","workflow":"Importer un fichier officiel depuis data.gov.ma après vérification de la ressource exacte, de la période, de l’unité et de la licence. Utiliser QUERY pour grouper par région ou indicateur.","example":"Créer une feuille Source protégée, une feuille Analyse alimentée par QUERY et une feuille Synthèse avec filtres et graphiques.","lab":"À partir d’un fichier officiel, créez une vue filtrée par région et une synthèse annuelle. Configurez les droits lecteur, commentateur et éditeur.","challenge":"Ne jamais écraser la source ; documenter les unités ; vérifier les paramètres de séparateur décimal et la locale ; limiter IMPORTRANGE aux fichiers autorisés.","correction":"Les totaux sont rapprochés de la source ; les plages calculées sont protégées ; chaque collaborateur dispose uniquement du droit nécessaire.","deliverable":"Livrer un Google Sheets avec onglets Source, Préparation, Analyse, Dashboard et un court guide de collaboration.","notes":"Insister sur la gouvernance : partage restreint, pas de données personnelles, historique et source officielle citée."}]},{"id":"sql","title":"SQL & bases de données","subtitle":"Interroger, joindre et analyser des données relationnelles","icon":"SQL","image":"/illustrations/sql.svg","lessons":[{"id":"da04","title":"SQL : modèle relationnel et requêtes fondamentales","duration":"Séance 1","objective":"Comprendre le schéma relationnel et extraire des lignes avec précision.","context":"L’analyste doit répondre à des questions de ventes à partir de tables séparées sans exporter toute la base.","concepts":"Tables et colonnes ; types ; clés primaires/étrangères ; cardinalité ; SELECT ; WHERE ; ORDER BY ; DISTINCT ; NULL ; LIMIT.","workflow":"SELECT InvoiceNo, StockCode, Quantity, UnitPrice FROM retail WHERE Quantity > 0 AND UnitPrice > 0 ORDER BY InvoiceDate DESC;","example":"Lire le schéma, sélectionner les colonnes utiles, filtrer une période, gérer NULL et vérifier le nombre de lignes retournées.","lab":"Écrivez cinq requêtes : ventes positives, factures annulées, clients manquants, pays distincts et ventes sur une période.","challenge":"NULL se teste avec IS NULL, pas = NULL. Les dates utilisent des bornes cohérentes ; les conditions métier sont explicites et les colonnes minimales.","correction":"Présenter la requête et expliquer chaque clause. Vérifier le résultat avec un filtre équivalent dans Excel.","deliverable":"Livrer un fichier SQL commenté contenant les cinq requêtes et une interprétation de chacune.","notes":"Faire prédire le résultat avant exécution. Montrer comment une condition WHERE mal placée change le résultat."},{"id":"da05","title":"SQL : jointures, agrégations et analyses métier","duration":"Séance 2","objective":"Combiner plusieurs tables sans dupliquer les mesures et produire des agrégats fiables.","context":"La direction veut le chiffre d’affaires mensuel par pays et les meilleurs clients, tout en conservant les entités sans transaction.","concepts":"INNER/LEFT JOIN ; GROUP BY ; HAVING ; CASE ; CTE ; sous-requêtes ; COUNT DISTINCT ; fonctions de fenêtre ; grain après jointure.","workflow":"WITH lignes AS (SELECT InvoiceNo, Country, InvoiceDate, Quantity*UnitPrice AS revenue FROM retail WHERE Quantity>0 AND UnitPrice>0) SELECT Country, SUM(revenue) AS revenue FROM lignes GROUP BY Country ORDER BY revenue DESC;","example":"Définir le grain attendu, joindre les dimensions, agréger, comparer COUNT(*) à COUNT(DISTINCT InvoiceNo), puis utiliser ROW_NUMBER pour classer.","lab":"Produisez une synthèse mensuelle par pays, le top 10 clients et la liste des clients sans commande dans un modèle relationnel fourni.","challenge":"Une jointure 1-à-plusieurs peut multiplier les lignes ; agréger avant ou après selon le grain visé. Traiter les NULL et vérifier les cardinalités.","correction":"Les totaux sont réconciliés avant/après jointure ; les classements gèrent les égalités ; la requête est lisible via CTE et alias explicites.","deliverable":"Livrer un script SQL structuré avec trois analyses, contrôles de cardinalité et commentaire métier.","notes":"Construire un exemple de fan-out au tableau. Demander de prédire le nombre de lignes avant de lancer la jointure."}]},{"id":"python","title":"Python pour la Data Analysis","subtitle":"Automatiser la préparation et l’exploration des données","icon":"Py","image":"/illustrations/python.svg","lessons":[{"id":"da06","title":"Python : environnement, syntaxe et notebooks","duration":"Séance 1","objective":"Installer un environnement reproductible et écrire des scripts simples pour l’analyse.","context":"L’analyste doit automatiser une préparation répétitive et garder une trace de son raisonnement.","concepts":"Python ; variables et types ; listes/dictionnaires ; conditions ; boucles ; fonctions ; imports ; venv ; Jupyter ; chemins relatifs ; CSV/Excel.","workflow":"Créer un environnement virtuel, importer pandas, charger un CSV avec read_csv et inspecter head(), info() et shape.","example":"Construire un notebook avec sections Objectif, Source, Chargement, Contrôles et Résultats. Écrire une fonction qui calcule le montant de ligne.","lab":"Écrivez un script qui charge un fichier de transactions, affiche ses dimensions et produit un rapport de qualité simple.","challenge":"Le chemin du fichier est relatif au projet ; les dépendances sont consignées ; le notebook s’exécute de haut en bas sans variables cachées.","correction":"Exécuter le notebook après redémarrage du kernel et vérifier que toutes les cellules fonctionnent dans l’ordre.","deliverable":"Livrer un dossier projet avec requirements.txt, notebook et rapport de profilage.","notes":"Ne pas enseigner Python comme une liste de commandes : relier chaque notion à un besoin analytique."},{"id":"da07","title":"Pandas : nettoyage, transformation et préparation","duration":"Séance 2","objective":"Nettoyer un dataset volumineux de manière traçable et reproductible.","context":"Le fichier de ventes contient des dates, valeurs manquantes, quantités négatives et descriptions incohérentes.","concepts":"DataFrame/Series ; dtypes ; isna ; duplicated ; astype ; to_datetime ; loc/query ; assign ; groupby ; merge ; export.","workflow":"df['InvoiceDate']=pd.to_datetime(df['InvoiceDate'], errors='coerce'); df.isna().sum(); df.duplicated().sum()","example":"Profiler avant nettoyage, créer des colonnes dérivées, standardiser les catégories, traiter les cas manquants selon une règle écrite, puis comparer les volumes.","lab":"Préparez un pipeline qui identifie les annulations, calcule le revenu positif, standardise les pays et produit une synthèse par mois.","challenge":"Ne pas supprimer automatiquement les doublons : vérifier la clé métier. Conserver les lignes exclues dans un rapport et réconcilier les montants.","correction":"Le pipeline est idempotent, chaque règle est commentée, les volumes avant/après sont affichés et les exclusions sont justifiées.","deliverable":"Livrer un notebook de préparation, un CSV dérivé clairement nommé et un journal des transformations.","notes":"Montrer une erreur de type silencieuse et faire diagnostiquer son impact sur les agrégations."},{"id":"da08","title":"Analyse exploratoire, statistiques et visualisation Python","duration":"Séance 3","objective":"Explorer les distributions, tendances et anomalies puis communiquer des constats prudents.","context":"L’équipe cherche à comprendre la saisonnalité, les pays contributeurs et les comportements de commande dans un historique ancien.","concepts":"Statistiques descriptives ; quantiles ; distributions ; valeurs extrêmes ; corrélation ; séries temporelles ; Matplotlib ; Seaborn ; échantillonnage ; biais.","workflow":"Grouper le revenu par mois, tracer une série temporelle, comparer les pays avec barplot et examiner les distributions avec histogramme/boxplot.","example":"Poser une question, calculer un indicateur, visualiser sa distribution, vérifier les anomalies et rédiger une interprétation limitée à la période observée.","lab":"Présentez trois constats sur les ventes 2010–2011 et formulez une recommandation qui ne prétend pas décrire le marché actuel.","challenge":"Toujours préciser période, devise, périmètre et limites. Corrélation n’est pas causalité ; un historique britannique ancien ne représente pas le Maroc actuel.","correction":"Chaque graphique a titre-message, axes, unités, source et commentaire. Les conclusions sont reliées à des valeurs vérifiables.","deliverable":"Livrer un notebook EDA avec trois visualisations et une page de synthèse décisionnelle.","notes":"Faire distinguer constat, interprétation et recommandation. Demander quelle donnée supplémentaire serait nécessaire."}]},{"id":"powerbi","title":"Power BI & Business Intelligence","subtitle":"Modéliser, calculer et raconter les données","icon":"BI","image":"/illustrations/powerbi.svg","lessons":[{"id":"da09","title":"Power BI : connexion et préparation avec Power Query","duration":"Séance 1","objective":"Importer des sources hétérogènes et construire une préparation réactualisable.","context":"Un rapport combine les transactions UCI et un fichier d’indicateurs publics du Maroc, sans mélanger leurs périmètres.","concepts":"Connecteurs ; étapes appliquées ; types ; profils de colonnes ; fusion/ajout ; pivot/dépivot ; paramètres ; erreurs ; actualisation.","workflow":"Importer CSV Online Retail, régler encodage et séparateur, typer les dates et nombres, puis combiner des fichiers mensuels de structure identique.","example":"Créer des requêtes de staging, renommer clairement les étapes, traiter les erreurs et contrôler les lignes chargées.","lab":"Importez une source de ventes et une table de correspondance pays ; préparez-les sans modifier les fichiers bruts.","challenge":"Ne pas fusionner des indicateurs marocains avec des ventes UK comme s’ils partageaient une même unité ou granularité. Documenter chaque source.","correction":"Les étapes sont nommées, les types explicites, les erreurs comptées et l’actualisation reproduit le même résultat.","deliverable":"Livrer un PBIX avec requêtes organisées, source citée et page de contrôle qualité.","notes":"Faire visualiser l’effet d’un type incorrect sur un total et montrer la liste des étapes appliquées."},{"id":"da10","title":"Modèle en étoile et relations analytiques","duration":"Séance 2","objective":"Concevoir un modèle clair qui évite les ambiguïtés de filtre et les doubles comptes.","context":"Le rapport doit analyser ventes par date, produit, client et pays sans relations ambiguës.","concepts":"Tables de faits/dimensions ; grain ; clés ; cardinalité ; relations 1-* ; sens de filtre ; table calendrier ; hiérarchies ; schéma en étoile.","workflow":"FactSales au grain ligne de facture, DimDate, DimProduct, DimCustomer et DimCountry ; relier les dimensions à la table de faits.","example":"Créer les dimensions, vérifier l’unicité des clés, créer les relations, masquer les colonnes techniques et tester les filtres.","lab":"Modélisez le dataset de ventes en étoile et prouvez que les totaux restent stables lorsqu’on filtre par dimension.","challenge":"Une dimension doit avoir une clé unique ; éviter many-to-many non justifié ; une table calendrier continue est nécessaire aux calculs temporels.","correction":"Les totaux du modèle correspondent à la source et les filtres traversent les relations attendues uniquement.","deliverable":"Livrer un modèle en étoile documenté avec dictionnaire de données et tests de réconciliation.","notes":"Dessiner le modèle avant Power BI. Faire prédire le comportement des filtres."},{"id":"da11","title":"DAX : mesures, contexte et indicateurs","duration":"Séance 3","objective":"Écrire des mesures DAX robustes et comprendre le contexte de filtre.","context":"Les décideurs veulent comparer chiffre d’affaires, nombre de factures, panier moyen et évolution temporelle.","concepts":"Mesure vs colonne calculée ; SUM ; SUMX ; DISTINCTCOUNT ; DIVIDE ; CALCULATE ; FILTER ; contexte de ligne/filtre ; time intelligence.","workflow":"Revenue := SUMX(FactSales, FactSales[Quantity] * FactSales[UnitPrice]); Invoices := DISTINCTCOUNT(FactSales[InvoiceNo]); Average Basket := DIVIDE([Revenue],[Invoices]).","example":"Créer des mesures explicites, ajouter une table calendrier, tester les filtres, puis comparer une mesure avec un calcul manuel.","lab":"Construisez 6 mesures : revenu, factures, clients actifs, panier moyen, revenu N-1 et variation %.","challenge":"Ne pas utiliser une colonne calculée pour un agrégat dynamique ; DIVIDE évite les erreurs de division ; exclure les annulations selon la définition métier.","correction":"Les mesures changent correctement avec les segments ; le total général n’est pas forcément la somme des lignes affichées ; expliquer le contexte.","deliverable":"Livrer un dictionnaire des mesures DAX avec définition, formule, format et règle de périmètre.","notes":"Montrer la différence entre colonne et mesure avec le même calcul dans deux contextes."},{"id":"da12","title":"Projet final : dashboard décisionnel et storytelling","duration":"Séance 4","objective":"Assembler les compétences et présenter une analyse vérifiable à un décideur.","context":"La direction veut une vue synthétique des ventes historiques et une analyse distincte d’indicateurs marocains publics.","concepts":"Architecture du rapport ; KPI ; filtres ; drill-through ; tooltips ; accessibilité ; RLS ; performance ; validation ; limites ; storytelling.","workflow":"Construire une page Executive, une page Tendances, une page Pays/Produits et une page Qualité. Afficher clairement la source et la période historique.","example":"Définir l’audience, formuler trois questions, créer les pages, vérifier les interactions, tester l’actualisation et présenter les constats.","lab":"Présentez un dashboard final en cinq minutes : trois constats, deux limites et une recommandation opérationnelle.","challenge":"Les données UK historiques et indicateurs marocains sont présentés séparément ; aucune comparaison directe sans méthode. Les chiffres sont rapprochés du SQL/Excel.","correction":"Un autre analyste peut reproduire les chiffres ; les filtres fonctionnent ; chaque conclusion est reliée à un visuel et une source.","deliverable":"Livrer PBIX, dictionnaire KPI, note de méthode et présentation orale structurée.","notes":"Évaluer la fiabilité avant l’esthétique. Demander à l’apprenant de défendre une recommandation face à une question critique."}]}].map((m:ModuleSeed)=>({...m,lessons:m.lessons.map(s=>({...s,image:m.image,slides:buildSlides(s,m.image)}))}))
+export const dataAnalysisModules:Module[]=[
+  {
+    "id": "excel",
+    "title": "Excel pour l’analyse",
+    "subtitle": "Préparer, calculer et analyser les ventes",
+    "icon": "X",
+    "image": "/illustrations/excel.svg",
+    "lessons": [
+      {
+        "id": "da01",
+        "title": "Excel 1 — Découvrir l’environnement et organiser les données",
+        "duration": "Séance 1",
+        "objective": "Partir de zéro : comprendre l’interface Excel, créer un classeur propre et saisir des données structurées.",
+        "context": "Vous recevez un fichier de suivi commercial et devez le transformer en classeur fiable, compréhensible et facile à partager.",
+        "concepts": "Classeur, feuille, ligne, colonne, cellule et plage ; ruban et barre de formule ; types texte/nombre/date ; formats ; largeur et hauteur ; insertion/suppression ; références de feuille ; enregistrement XLSX/CSV/PDF ; tableaux Excel ; tri, filtres et validation de données.",
+        "workflow": "Créer un classeur ; renommer et colorer les feuilles ; saisir des en-têtes uniques ; régler les formats ; convertir la plage en tableau avec Ctrl+T ; activer les filtres ; figer la ligne supérieure ; enregistrer une copie XLSX et exporter une feuille PDF.",
+        "example": "Dans une table Ventes, une ligne = une ligne d’article vendue. Colonnes : Date, Facture, Client, Produit, Quantité, Prix unitaire, Pays. Une date doit être une vraie date Excel, pas un texte qui lui ressemble.",
+        "lab": "Créer un classeur de suivi de 20 transactions fictives, structurer les colonnes, convertir en tableau, appliquer formats date/devise/nombre, filtrer un pays et créer une liste déroulante de statut.",
+        "challenge": "Repérer les erreurs d’un tableau mal construit : titres fusionnés, lignes vides au milieu, plusieurs informations dans une cellule, dates en texte et en-têtes répétés.",
+        "correction": "Le tableau a un en-tête unique, aucune ligne vide interne, un type cohérent par colonne, des filtres opérationnels et une source conservée séparément.",
+        "deliverable": "Classeur Excel avec onglets Lisez-moi, Données et Dictionnaire ; 20 lignes structurées et une checklist de contrôle.",
+        "notes": "Commencer par une démonstration lente de l’interface. Faire manipuler chaque apprenant : sélectionner une cellule, modifier une valeur, créer une feuille, enregistrer et retrouver le fichier."
+      },
+      {
+        "id": "da02",
+        "title": "Excel 2 — Formules, références et calculs",
+        "duration": "Séance 2",
+        "objective": "Écrire, recopier et vérifier des formules sans erreurs, des calculs simples aux références mixtes.",
+        "context": "Le responsable veut calculer le chiffre d’affaires, les remises, la TVA et les commissions à partir d’un tableau de transactions.",
+        "concepts": "Syntaxe = ; opérateurs + - * / ^ ; priorité des opérations et parenthèses ; références relatives A1, absolues $A$1 et mixtes A$1/$A1 ; recopie ; poignée de recopie ; références inter-feuilles ; fonctions SOMME, MOYENNE, MIN, MAX, NB, NBVAL ; erreurs #DIV/0!, #NOM?, #VALEUR! et ####.",
+        "workflow": "Calculer le montant HT = Quantité × Prix ; stocker le taux de TVA dans une cellule fixe ; calculer TVA et TTC ; recopier les formules ; comparer une ligne calculée manuellement ; utiliser SOMME et MOYENNE pour contrôler les totaux.",
+        "example": "Si le taux de TVA est en B1, la formule recopiable est =E2*F2*(1+$B$1). Les dollars bloquent la référence au taux quand la formule est copiée vers le bas.",
+        "lab": "Construire un tableau de facturation de 30 lignes avec remise, TVA, montant TTC et commission. Ajouter une cellule de paramètres et recopier toutes les formules.",
+        "challenge": "Une formule donne un résultat différent après recopie horizontale. Diagnostiquer les références relatives/absolues et corriger avec F4.",
+        "correction": "Les paramètres fixes sont absolus, les lignes de données restent relatives, les formules sont cohérentes sur toutes les lignes et les totaux concordent avec un contrôle manuel.",
+        "deliverable": "Classeur de facturation avec formules documentées, paramètres séparés et zone de contrôle des totaux.",
+        "notes": "Ne pas donner la formule toute faite immédiatement. Faire prédire comment A1 évolue après recopie et utiliser F4 pour montrer les quatre états de référence."
+      },
+      {
+        "id": "da03",
+        "title": "Excel 3 — Fonctions conditionnelles, texte, dates et recherches",
+        "duration": "Séance 3",
+        "objective": "Utiliser les fonctions indispensables pour répondre à des questions métier et automatiser les contrôles.",
+        "context": "Une équipe commerciale doit classer les commandes, calculer des indicateurs par région et retrouver les informations d’un produit.",
+        "concepts": "SI, SI.CONDITIONS, ET, OU, SIERREUR ; SOMME.SI, SOMME.SI.ENS, NB.SI, NB.SI.ENS, MOYENNE.SI.ENS ; RECHERCHEX et alternative INDEX/EQUIV ; GAUCHE, DROITE, STXT, NBCAR, SUPPRESPACE, CONCAT/TEXTE.JOINDRE ; AUJOURDHUI, DATE, ANNEE, MOIS, FIN.MOIS, NB.JOURS.OUVRES ; gestion des cellules vides.",
+        "workflow": "Créer une colonne d’alerte avec SI ; calculer le revenu par région avec SOMME.SI.ENS ; retrouver la catégorie avec RECHERCHEX ; nettoyer un code produit avec SUPPRESPACE ; extraire année et mois ; sécuriser les recherches sans résultat avec SIERREUR.",
+        "example": "=SOMME.SI.ENS(TableauVentes[Montant];TableauVentes[Pays];A2;TableauVentes[Année];B2) additionne le montant pour un pays et une année. RECHERCHEX recherche un code et renvoie sa catégorie.",
+        "lab": "Créer une feuille KPI qui calcule le CA par région, le nombre de commandes en retard, la moyenne par vendeur et la catégorie de chaque produit depuis une table de référence.",
+        "challenge": "Différencier NB et NBVAL ; éviter les recherches approximatives involontaires ; traiter les espaces invisibles ; expliquer le résultat quand une clé n’existe pas.",
+        "correction": "Les critères sont explicites, les plages ont la même taille, les recherches renvoient la bonne ligne et les erreurs sont gérées sans masquer un problème de données.",
+        "deliverable": "Classeur de reporting avec au moins 12 fonctions, un dictionnaire des formules et des tests sur cas normaux et cas limites.",
+        "notes": "Construire les formules étape par étape. Faire lire la formule à voix haute comme une phrase et comparer résultat attendu/résultat réel."
+      },
+      {
+        "id": "da04",
+        "title": "Excel 4 — Nettoyage, analyse, tableaux croisés et dashboard",
+        "duration": "Séance 4",
+        "objective": "Passer d’un fichier brut à une analyse claire, interactive et actualisable.",
+        "context": "La direction souhaite comprendre les tendances de vente, comparer les produits et suivre les indicateurs sans refaire les calculs chaque semaine.",
+        "concepts": "Nettoyage des doublons et valeurs manquantes ; rechercher/remplacer ; texte en colonnes ; validation ; mise en forme conditionnelle ; tri multi-critères ; sous-totaux ; tableaux croisés dynamiques ; champs lignes/colonnes/valeurs/filtres ; segments ; graphiques croisés ; KPI ; graphiques adaptés ; introduction à Power Query pour importer, typer, filtrer, fusionner et actualiser.",
+        "workflow": "Conserver une copie brute ; profiler les colonnes ; nettoyer selon des règles documentées ; créer un TCD par mois et produit ; ajouter segments ; construire un dashboard avec KPI, tendance et top produits ; tester Actualiser tout ; vérifier les chiffres contre la source.",
+        "example": "Le nombre de lignes n’est pas le nombre de factures : utiliser un décompte distinct si disponible ou une méthode adaptée. Un dashboard affiche toujours période, unité, source et définition des KPI.",
+        "lab": "À partir du dataset de ventes fourni, produire un tableau de bord avec chiffre d’affaires, factures distinctes, panier moyen, évolution mensuelle et top 10 produits, avec filtres par pays et année.",
+        "challenge": "Détecter un doublon réel sans supprimer deux lignes légitimes ; choisir un graphique lisible ; éviter de mélanger les annulations avec les ventes ; rendre l’import actualisable.",
+        "correction": "Les règles de nettoyage sont écrites, les totaux sont réconciliés, les segments pilotent les bons visuels et l’actualisation ne nécessite pas de reconstruire le rapport.",
+        "deliverable": "Projet Excel final : fichier source, journal de nettoyage, table préparée, TCD, dashboard interactif et note de synthèse avec trois constats.",
+        "notes": "Faire commencer par une question métier, pas par le graphique. Évaluer la fiabilité des chiffres avant le design. Terminer par une présentation orale courte du dashboard."
+      }
+    ]
+  },
+  {
+    "id": "sheets",
+    "title": "Google Sheets",
+    "subtitle": "Collaboration et analyse partagée",
+    "icon": "G",
+    "image": "/illustrations/sheets.svg",
+    "lessons": [
+      {
+        "id": "da03",
+        "title": "Google Sheets : analyse collaborative et fonctions dynamiques",
+        "duration": "Séance 1",
+        "objective": "Créer un reporting partagé qui se met à jour sans multiplier les copies.",
+        "context": "Une équipe suit des indicateurs sociaux marocains et doit partager une synthèse avec plusieurs contributeurs.",
+        "concepts": "Import XLSX/CSV ; paramètres régionaux ; FILTER ; SORT ; UNIQUE ; QUERY ; IMPORTRANGE ; protections ; validation ; commentaires et historique.",
+        "workflow": "Importer un fichier officiel depuis data.gov.ma après vérification de la ressource exacte, de la période, de l’unité et de la licence. Utiliser QUERY pour grouper par région ou indicateur.",
+        "example": "Créer une feuille Source protégée, une feuille Analyse alimentée par QUERY et une feuille Synthèse avec filtres et graphiques.",
+        "lab": "À partir d’un fichier officiel, créez une vue filtrée par région et une synthèse annuelle. Configurez les droits lecteur, commentateur et éditeur.",
+        "challenge": "Ne jamais écraser la source ; documenter les unités ; vérifier les paramètres de séparateur décimal et la locale ; limiter IMPORTRANGE aux fichiers autorisés.",
+        "correction": "Les totaux sont rapprochés de la source ; les plages calculées sont protégées ; chaque collaborateur dispose uniquement du droit nécessaire.",
+        "deliverable": "Livrer un Google Sheets avec onglets Source, Préparation, Analyse, Dashboard et un court guide de collaboration.",
+        "notes": "Insister sur la gouvernance : partage restreint, pas de données personnelles, historique et source officielle citée."
+      }
+    ]
+  },
+  {
+    "id": "sql",
+    "title": "SQL & bases de données",
+    "subtitle": "Interroger, joindre et analyser des données relationnelles",
+    "icon": "SQL",
+    "image": "/illustrations/sql.svg",
+    "lessons": [
+      {
+        "id": "da04",
+        "title": "SQL : modèle relationnel et requêtes fondamentales",
+        "duration": "Séance 1",
+        "objective": "Comprendre le schéma relationnel et extraire des lignes avec précision.",
+        "context": "L’analyste doit répondre à des questions de ventes à partir de tables séparées sans exporter toute la base.",
+        "concepts": "Tables et colonnes ; types ; clés primaires/étrangères ; cardinalité ; SELECT ; WHERE ; ORDER BY ; DISTINCT ; NULL ; LIMIT.",
+        "workflow": "SELECT InvoiceNo, StockCode, Quantity, UnitPrice FROM retail WHERE Quantity > 0 AND UnitPrice > 0 ORDER BY InvoiceDate DESC;",
+        "example": "Lire le schéma, sélectionner les colonnes utiles, filtrer une période, gérer NULL et vérifier le nombre de lignes retournées.",
+        "lab": "Écrivez cinq requêtes : ventes positives, factures annulées, clients manquants, pays distincts et ventes sur une période.",
+        "challenge": "NULL se teste avec IS NULL, pas = NULL. Les dates utilisent des bornes cohérentes ; les conditions métier sont explicites et les colonnes minimales.",
+        "correction": "Présenter la requête et expliquer chaque clause. Vérifier le résultat avec un filtre équivalent dans Excel.",
+        "deliverable": "Livrer un fichier SQL commenté contenant les cinq requêtes et une interprétation de chacune.",
+        "notes": "Faire prédire le résultat avant exécution. Montrer comment une condition WHERE mal placée change le résultat."
+      },
+      {
+        "id": "da05",
+        "title": "SQL : jointures, agrégations et analyses métier",
+        "duration": "Séance 2",
+        "objective": "Combiner plusieurs tables sans dupliquer les mesures et produire des agrégats fiables.",
+        "context": "La direction veut le chiffre d’affaires mensuel par pays et les meilleurs clients, tout en conservant les entités sans transaction.",
+        "concepts": "INNER/LEFT JOIN ; GROUP BY ; HAVING ; CASE ; CTE ; sous-requêtes ; COUNT DISTINCT ; fonctions de fenêtre ; grain après jointure.",
+        "workflow": "WITH lignes AS (SELECT InvoiceNo, Country, InvoiceDate, Quantity*UnitPrice AS revenue FROM retail WHERE Quantity>0 AND UnitPrice>0) SELECT Country, SUM(revenue) AS revenue FROM lignes GROUP BY Country ORDER BY revenue DESC;",
+        "example": "Définir le grain attendu, joindre les dimensions, agréger, comparer COUNT(*) à COUNT(DISTINCT InvoiceNo), puis utiliser ROW_NUMBER pour classer.",
+        "lab": "Produisez une synthèse mensuelle par pays, le top 10 clients et la liste des clients sans commande dans un modèle relationnel fourni.",
+        "challenge": "Une jointure 1-à-plusieurs peut multiplier les lignes ; agréger avant ou après selon le grain visé. Traiter les NULL et vérifier les cardinalités.",
+        "correction": "Les totaux sont réconciliés avant/après jointure ; les classements gèrent les égalités ; la requête est lisible via CTE et alias explicites.",
+        "deliverable": "Livrer un script SQL structuré avec trois analyses, contrôles de cardinalité et commentaire métier.",
+        "notes": "Construire un exemple de fan-out au tableau. Demander de prédire le nombre de lignes avant de lancer la jointure."
+      }
+    ]
+  },
+  {
+    "id": "python",
+    "title": "Python pour la Data Analysis",
+    "subtitle": "Automatiser la préparation et l’exploration des données",
+    "icon": "Py",
+    "image": "/illustrations/python.svg",
+    "lessons": [
+      {
+        "id": "da06",
+        "title": "Python : environnement, syntaxe et notebooks",
+        "duration": "Séance 1",
+        "objective": "Installer un environnement reproductible et écrire des scripts simples pour l’analyse.",
+        "context": "L’analyste doit automatiser une préparation répétitive et garder une trace de son raisonnement.",
+        "concepts": "Python ; variables et types ; listes/dictionnaires ; conditions ; boucles ; fonctions ; imports ; venv ; Jupyter ; chemins relatifs ; CSV/Excel.",
+        "workflow": "Créer un environnement virtuel, importer pandas, charger un CSV avec read_csv et inspecter head(), info() et shape.",
+        "example": "Construire un notebook avec sections Objectif, Source, Chargement, Contrôles et Résultats. Écrire une fonction qui calcule le montant de ligne.",
+        "lab": "Écrivez un script qui charge un fichier de transactions, affiche ses dimensions et produit un rapport de qualité simple.",
+        "challenge": "Le chemin du fichier est relatif au projet ; les dépendances sont consignées ; le notebook s’exécute de haut en bas sans variables cachées.",
+        "correction": "Exécuter le notebook après redémarrage du kernel et vérifier que toutes les cellules fonctionnent dans l’ordre.",
+        "deliverable": "Livrer un dossier projet avec requirements.txt, notebook et rapport de profilage.",
+        "notes": "Ne pas enseigner Python comme une liste de commandes : relier chaque notion à un besoin analytique."
+      },
+      {
+        "id": "da07",
+        "title": "Python 2 — Pandas, nettoyage, analyse exploratoire et visualisation",
+        "duration": "Séances 2–3",
+        "objective": "Préparer un dataset de manière reproductible, explorer ses tendances et communiquer des constats vérifiables.",
+        "context": "Le fichier de ventes contient des dates, valeurs manquantes, quantités négatives et descriptions incohérentes.",
+        "concepts": "DataFrame/Series ; dtypes ; isna ; duplicated ; astype ; to_datetime ; loc/query ; assign ; groupby ; merge ; statistiques descriptives ; quantiles ; valeurs extrêmes ; Matplotlib ; histogramme ; boxplot ; bar chart ; série temporelle ; corrélation et limites d’interprétation.",
+        "workflow": "Profiler le dataset ; typer les colonnes ; documenter les valeurs manquantes ; traiter les doublons selon une clé métier ; créer les colonnes dérivées ; agréger avec groupby ; tracer revenu mensuel et top pays ; commenter les limites.",
+        "example": "Avant nettoyage, compter les lignes et les valeurs manquantes. Après chaque transformation, comparer les volumes et les totaux. Une corrélation ne prouve pas une causalité.",
+        "lab": "Construire un notebook qui charge les ventes, nettoie les dates et catégories, calcule le revenu mensuel, produit trois graphiques et exporte un fichier propre.",
+        "challenge": "Ne pas supprimer automatiquement les doublons ; conserver les exclusions dans un rapport ; préciser période, devise, périmètre et biais d’un historique ancien.",
+        "correction": "Le pipeline s’exécute du haut vers le bas après redémarrage du kernel ; chaque règle est justifiée ; les graphiques ont titre, axes, unités et source.",
+        "deliverable": "Notebook reproductible, CSV préparé, trois visualisations et synthèse d’une page avec trois constats et deux limites.",
+        "notes": "Montrer une erreur de type silencieuse et faire diagnostiquer son impact sur les agrégations."
+      }
+    ]
+  },
+  {
+    "id": "powerbi",
+    "title": "Power BI & Business Intelligence",
+    "subtitle": "Modéliser, calculer et raconter les données",
+    "icon": "BI",
+    "image": "/illustrations/powerbi.svg",
+    "lessons": [
+      {
+        "id": "da09",
+        "title": "Power BI : connexion et préparation avec Power Query",
+        "duration": "Séance 1",
+        "objective": "Importer des sources hétérogènes et construire une préparation réactualisable.",
+        "context": "Un rapport combine les transactions UCI et un fichier d’indicateurs publics du Maroc, sans mélanger leurs périmètres.",
+        "concepts": "Connecteurs ; étapes appliquées ; types ; profils de colonnes ; fusion/ajout ; pivot/dépivot ; paramètres ; erreurs ; actualisation.",
+        "workflow": "Importer CSV Online Retail, régler encodage et séparateur, typer les dates et nombres, puis combiner des fichiers mensuels de structure identique.",
+        "example": "Créer des requêtes de staging, renommer clairement les étapes, traiter les erreurs et contrôler les lignes chargées.",
+        "lab": "Importez une source de ventes et une table de correspondance pays ; préparez-les sans modifier les fichiers bruts.",
+        "challenge": "Ne pas fusionner des indicateurs marocains avec des ventes UK comme s’ils partageaient une même unité ou granularité. Documenter chaque source.",
+        "correction": "Les étapes sont nommées, les types explicites, les erreurs comptées et l’actualisation reproduit le même résultat.",
+        "deliverable": "Livrer un PBIX avec requêtes organisées, source citée et page de contrôle qualité.",
+        "notes": "Faire visualiser l’effet d’un type incorrect sur un total et montrer la liste des étapes appliquées."
+      },
+      {
+        "id": "da10",
+        "title": "Modèle en étoile et relations analytiques",
+        "duration": "Séance 2",
+        "objective": "Concevoir un modèle clair qui évite les ambiguïtés de filtre et les doubles comptes.",
+        "context": "Le rapport doit analyser ventes par date, produit, client et pays sans relations ambiguës.",
+        "concepts": "Tables de faits/dimensions ; grain ; clés ; cardinalité ; relations 1-* ; sens de filtre ; table calendrier ; hiérarchies ; schéma en étoile.",
+        "workflow": "FactSales au grain ligne de facture, DimDate, DimProduct, DimCustomer et DimCountry ; relier les dimensions à la table de faits.",
+        "example": "Créer les dimensions, vérifier l’unicité des clés, créer les relations, masquer les colonnes techniques et tester les filtres.",
+        "lab": "Modélisez le dataset de ventes en étoile et prouvez que les totaux restent stables lorsqu’on filtre par dimension.",
+        "challenge": "Une dimension doit avoir une clé unique ; éviter many-to-many non justifié ; une table calendrier continue est nécessaire aux calculs temporels.",
+        "correction": "Les totaux du modèle correspondent à la source et les filtres traversent les relations attendues uniquement.",
+        "deliverable": "Livrer un modèle en étoile documenté avec dictionnaire de données et tests de réconciliation.",
+        "notes": "Dessiner le modèle avant Power BI. Faire prédire le comportement des filtres."
+      },
+      {
+        "id": "da11",
+        "title": "Power BI 3 — DAX, dashboard et projet décisionnel",
+        "duration": "Séances 3–4",
+        "objective": "Créer des mesures fiables, concevoir un rapport interactif et défendre des recommandations fondées sur les données.",
+        "context": "Les décideurs veulent comparer chiffre d’affaires, nombre de factures, panier moyen et évolution temporelle.",
+        "concepts": "Mesure vs colonne calculée ; SUM, SUMX, DISTINCTCOUNT, DIVIDE, CALCULATE, FILTER ; contexte de ligne et de filtre ; time intelligence ; KPI ; pages ; segments ; drill-through ; tooltips ; accessibilité ; performance ; validation ; RLS et limites.",
+        "workflow": "Créer les mesures de revenu, factures et panier moyen ; ajouter les mesures temporelles avec calendrier ; concevoir pages Executive, Tendances et Produits ; relier les filtres ; tester les totaux ; documenter source et période ; présenter les conclusions.",
+        "example": "Revenue := SUMX(FactSales, FactSales[Quantity] * FactSales[UnitPrice]). Average Basket := DIVIDE([Revenue],[Invoices]). Les mesures réagissent au contexte de filtre, contrairement à une valeur figée.",
+        "lab": "Livrer un rapport de trois pages avec six mesures DAX, filtres fonctionnels, page de qualité et une présentation de cinq minutes.",
+        "challenge": "Ne pas comparer directement ventes historiques UK et indicateurs marocains sans méthode ; vérifier les totaux après filtres ; expliquer le contexte de calcul.",
+        "correction": "Les chiffres sont rapprochés de la source ; les interactions sont cohérentes ; chaque graphique répond à une question et chaque recommandation cite une preuve et une limite.",
+        "deliverable": "Fichier PBIX, dictionnaire KPI, note de méthode et restitution orale avec trois constats, deux limites et une recommandation.",
+        "notes": "Montrer la différence entre colonne et mesure avec le même calcul dans deux contextes."
+      }
+    ]
+  }
+].map((m:ModuleSeed)=>({...m,lessons:m.lessons.map(s=>({...s,image:m.image,slides:buildSlides(s,m.image)}))}))
