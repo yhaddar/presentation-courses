@@ -1,237 +1,40 @@
-export interface Lesson {
-  id: string
-  title: string
-  content: string
-  exercises?: Exercise[]
-}
-
-export interface Exercise {
-  id: string
-  title: string
-  description: string
-}
-
-export interface Module {
-  id: string
-  title: string
-  description: string
-  lessons: Lesson[]
-}
-
+export type Slide = { kicker: string; title: string; body: string; bullets?: string[]; example?: string; task?: string; answer?: string; notes: string }
+export type Lesson = { id: string; title: string; duration: string; objective: string; slides: Slide[] }
+export type Module = { id: string; title: string; subtitle: string; icon: string; lessons: Lesson[] }
+const lesson = (id: string, title: string, duration: string, objective: string, concept: string, points: string[], example: string, task: string, answer: string, workflow: string): Lesson => ({
+  id, title, duration, objective,
+  slides: [
+    { kicker: '01 · Mise en situation', title, body: objective, bullets: ['Comprendre le besoin avant de manipuler l’outil', 'Identifier le résultat attendu et les contraintes', 'Adopter une méthode reproductible'], example, notes: 'Commencer par demander aux apprenants comment ils réaliseraient cette tâche sans logiciel.' },
+    { kicker: '02 · Comprendre', title: 'Les notions essentielles', body: concept, bullets: points, example, notes: 'Expliquer chaque notion avec un exemple simple, puis faire reformuler par un apprenant.' },
+    { kicker: '03 · Méthode', title: 'La démarche professionnelle', body: workflow, bullets: ['Préparer les données et vérifier les paramètres', 'Exécuter les étapes dans un ordre logique', 'Contrôler le résultat et enregistrer une version claire'], example, notes: 'Faire une démonstration lente, puis refaire la même procédure sans commentaire pour laisser les apprenants anticiper.' },
+    { kicker: '04 · Atelier', title: 'Application guidée', body: 'Mettez immédiatement la notion en pratique dans un contexte professionnel réaliste.', bullets: ['Créer un fichier de travail propre', 'Réaliser la tâche demandée', 'Vérifier le résultat avec un collègue'], example, task, notes: 'Laisser 8 à 12 minutes de pratique. Circuler et observer la méthode, pas seulement le résultat.' },
+    { kicker: '05 · Évaluation', title: 'À vous de jouer', body: task, bullets: ['Travail individuel : 5 à 10 minutes', 'Comparer le résultat au corrigé', 'Expliquer une erreur évitée et une amélioration possible'], example: answer, task, answer, notes: 'Ne pas afficher le corrigé avant la tentative. Demander aux apprenants de justifier leur démarche.' }
+  ]
+})
 export const officeModules: Module[] = [
-  {
-    id: 'fundamentals',
-    title: 'Computer Fundamentals',
-    description: "Maîtrisez les bases de l'informatique : hardware, software, systèmes d'exploitation et sécurité.",
-    lessons: [
-      {
-        id: 'f1',
-        title: 'Introduction aux ordinateurs',
-        content: "Les ordinateurs sont devenus un outil essentiel dans presque tous les aspects de notre vie moderne. Cette section couvre les composants de base d'un système informatique.",
-        exercises: [
-          {
-            id: 'f1-ex1',
-            title: 'Identifier les composants matériels',
-            description: 'Nommez les 5 composants principaux d\'un ordinateur et leur fonction.'
-          }
-        ]
-      },
-      {
-        id: 'f2',
-        title: 'Systèmes d\'exploitation',
-        content: "Windows, macOS et Linux sont les principaux systèmes d'exploitation. Apprenez leurs différences, leurs forces et quand utiliser chacun.",
-        exercises: [
-          {
-            id: 'f2-ex1',
-            title: 'Comparer les systèmes d\'exploitation',
-            description: "Listez 3 différences majeures entre Windows et macOS."
-          }
-        ]
-      },
-      {
-        id: 'f3',
-        title: 'Gestion de fichiers',
-        content: "Apprenez à organiser, renommer, déplacer et supprimer des fichiers efficacement using l'explorateur de fichiers ou le terminal.",
-        exercises: [
-          {
-            id: 'f3-ex1',
-            title: 'Organiser des fichiers',
-            description: "Créez un système de dossiers pour documents, images et vidéos."
-          }
-        ]
-      }
-    ]
-  },
-  {
-    id: 'word',
-    title: 'Microsoft Word',
-    description: "De la création de documents basiques aux rapports professionnels complexes, maîtrisez Word pour tous vos besoins.",
-    lessons: [
-      {
-        id: 'w1',
-        title: 'Interface et mise en page',
-        content: "Explorez l'interface Word, les rubans, les vues et les paramètres de mise en page de base.",
-        exercises: [
-          {
-            id: 'w1-ex1',
-            title: 'Personnaliser l\'interface',
-            description: "Changez la vue de lecture et ajustez les marges."
-          }
-        ]
-      },
-      {
-        id: 'w2',
-        title: 'Mise en forme de texte',
-        content: "Police, taille, couleur, mise en gras, italique, soulignement et alignement. Les bases de la mise en forme.",
-        exercises: [
-          {
-            id: 'w2-ex1',
-            title: 'Créer un en-tête formaté',
-            description: "Appliquez différents styles de police et d'alignement à un paragraphe."
-          }
-        ]
-      },
-      {
-        id: 'w3',
-        title: 'Styles et modèles',
-        content: "Utilisez les styles pour une mise en forme cohérente et les modèles pour démarrer rapidement des documents professionnels.",
-        exercises: [
-          {
-            id: 'w3-ex1',
-            title: 'Créer un style personnalisé',
-            description: "Définissez un nouveau style de paragraphe et appliquez-le."
-          }
-        ]
-      }
-    ]
-  },
-  {
-    id: 'excel',
-    title: 'Microsoft Excel',
-    description: "De la manipulation de données de base à l'analyse avancée, Excel est l'outil incontournable de la productivité.",
-    lessons: [
-      {
-        id: 'e1',
-        title: 'Bases du classeur',
-        content: "Créez un classeur, saisissez des données, comprenez les lignes, colonnes et cellules, et enregistrez votre travail.",
-        exercises: [
-          {
-            id: 'e1-ex1',
-            title: 'Créer un budget mensuel',
-            description: "Saisissez des revenus et des dépenses dans une feuille de calcul."
-          }
-        ]
-      },
-      {
-        id: 'e2',
-        title: 'Formules et fonctions',
-        content: "Apprenez les formules de base (SOMME, MOYENNE) et les fonctions avancées pour l'analyse de données.",
-        exercises: [
-          {
-            id: 'e2-ex1',
-            title: 'Calculer les totaux et la moyenne',
-            description: "Utilisez SOMME et MOYENNE sur une plage de cellules."
-          }
-        ]
-      },
-      {
-        id: 'e3',
-        title: 'Mise en forme conditionnelle',
-        content: "Mettez en valeur les tendances et les motifs de vos données avec la mise en forme conditionnelle.",
-        exercises: [
-          {
-            id: 'e3-ex1',
-            title: 'Surligner les valeurs supérieures',
-            description: "Appliquez une règle de mise en forme pour mettre en valeur les 10 % supérieurs."
-          }
-        ]
-      }
-    ]
-  },
-  {
-    id: 'powerpoint',
-    title: 'Microsoft PowerPoint',
-    description: "Créez des présentations captivantes avec des diapositives, des transitions et des effets multimédias.",
-    lessons: [
-      {
-        id: 'p1',
-        title: 'Créer une présentation',
-        content: "Sélectionnez un modèle, ajoutez des diapositives et comprenez la structure de base.",
-        exercises: [
-          {
-            id: 'p1-ex1',
-            title: 'Créer votre première diapositive',
-            description: "Ajoutez un titre et un texte à une nouvelle présentation."
-          }
-        ]
-      },
-      {
-        id: 'p2',
-        title: 'Transitions et animations',
-        content: "Ajoutez des transitions entre les diapositives et des animations aux éléments individuels.",
-        exercises: [
-          {
-            id: 'p2-ex1',
-            title: 'Ajouter des transitions',
-            description: "Appliquez une transition de fondu entre deux diapositives."
-          }
-        ]
-      },
-      {
-        id: 'p3',
-        title: 'Diapositives maître',
-        content: "Utilisez les maquettes de diapositives pour une mise en forme cohérente dans toute la présentation.",
-        exercises: [
-          {
-            id: 'p3-ex1',
-            title: 'Personnaliser la maquette',
-            description: "Modifiez le titre de la maquette et la police de couleur."
-          }
-        ]
-      }
-    ]
-  },
-  {
-    id: 'access',
-    title: 'Microsoft Access',
-    description: "Concevez et gérez des bases de données relationnelles avec Access pour stocker et récupérer des informations.",
-    lessons: [
-      {
-        id: 'a1',
-        title: 'Introduction aux bases de données',
-        content: "Comprenez les concepts de base : tables, requêtes, formulaires et rapports.",
-        exercises: [
-          {
-            id: 'a1-ex1',
-            title: 'Identifier les composants d\'un ordinateur et leur fonction',
-            description: 'Nommez les 4 objets principaux d\'une base Access.'
-          }
-        ]
-      },
-      {
-        id: 'a2',
-        title: 'Créer des tables',
-        content: "Créez des tables, définissez des champs et établissez des clés primaires.",
-        exercises: [
-          {
-            id: 'a2-ex1',
-            title: 'Créer une table de clients',
-            description: "Définissez des champs pour l'ID, le nom et l'email."
-          }
-        ]
-      },
-      {
-        id: 'a3',
-        title: 'Requêtes et formulaires',
-        content: "Construisez des requêtes pour extraire des données et des formulaires pour la saisie.",
-        exercises: [
-          {
-            id: 'a3-ex1',
-            title: 'Créer une requête de recherche',
-            description: "Filtrez les clients par ville ou région."
-          }
-        ]
-      }
-    ]
-  }
+ { id:'fundamentals', title:'Fondamentaux informatiques', subtitle:'Comprendre, utiliser et sécuriser son environnement numérique', icon:'⌘', lessons:[
+  lesson('f1','Architecture et composants d’un ordinateur','2 h','Identifier le rôle des composants et comprendre leurs interactions.','Un ordinateur reçoit des données, les traite, les stocke et restitue un résultat. Le matériel (hardware) travaille avec les logiciels (software) grâce au système d’exploitation.',['Processeur (CPU) : exécute les instructions','Mémoire vive (RAM) : espace de travail temporaire','SSD/HDD : stockage persistant','Carte mère, GPU, périphériques et ports','Bits, octets, capacité et débit : ne pas confondre'], 'Un PC avec 16 Go de RAM et un SSD de 512 Go : la RAM aide à garder plusieurs applications ouvertes ; le SSD conserve les fichiers même après extinction.','Expliquez le rôle du CPU, de la RAM et du SSD dans l’ouverture d’un grand classeur Excel.','Le CPU exécute les calculs, la RAM garde les données et applications actives, le SSD stocke le fichier et les données de façon durable.','Suivre le chemin : saisie clavier → application → CPU/RAM → affichage écran → sauvegarde sur SSD.'),
+  lesson('f2','Systèmes d’exploitation et environnement','2 h','Naviguer dans Windows, macOS et comprendre les notions communes.','Le système d’exploitation gère les ressources, les utilisateurs, les fichiers, les périphériques et les applications.',['Bureau, fenêtres, barre des tâches / Dock','Comptes utilisateurs et permissions','Applications, processus et mises à jour','Différences d’interface, compatibilité et écosystèmes'], 'Un document créé dans Word peut être ouvert sur Windows ou macOS si le format et les polices sont compatibles.','Créez un compte utilisateur standard et identifiez où se trouvent les paramètres réseau et les mises à jour.','Un compte standard limite les changements système ; les mises à jour se trouvent dans les paramètres système.','Se connecter → repérer les zones principales → lancer une application → gérer une fenêtre → fermer proprement.'),
+  lesson('f3','Fichiers, dossiers et bonnes pratiques','2 h','Organiser, rechercher, partager et sauvegarder des fichiers.','Un fichier possède un nom, une extension, un emplacement et des métadonnées. Une arborescence claire réduit les pertes et doublons.',['Extensions : .docx, .xlsx, .pptx, .pdf, .csv','Chemins, dossiers, recherche et filtres','Copier, déplacer, compresser et partager','Sauvegarde 3-2-1 et synchronisation cloud'], 'Formation/2026/Excel/Exercices contient les fichiers sources ; Formation/2026/Excel/Livrables contient les versions finales.','Proposez une arborescence pour un projet client contenant contrats, factures, tableaux et présentations.','Séparer par projet puis par type ou étape ; nommer les fichiers avec date, sujet et version ; sauvegarder sur deux supports et une copie externe.','Créer → nommer → classer → rechercher → partager avec les droits adaptés → sauvegarder.')
+ ]},
+ { id:'word', title:'Microsoft Word', subtitle:'Documents structurés, rapports et publipostage', icon:'W', lessons:[
+  lesson('w1','Prise en main et mise en page','2 h','Créer un document lisible avec une structure professionnelle.','Word sépare le contenu, la structure et la mise en forme. Les styles facilitent la cohérence et la génération automatique du sommaire.',['Ruban, barre d’accès rapide et modes d’affichage','Format papier, orientation, marges et colonnes','Paragraphes, retraits, interlignes et espacements','En-têtes, pieds de page et numérotation'], 'Rapport A4 : marges 2,5 cm, titre avec style Titre 1, texte en 11 pt, interligne 1,15.','Réalisez une page de garde et deux pages de rapport avec en-tête, pied de page et numéros.','Utilisez les styles intégrés, insérez un saut de page et ajoutez les numéros depuis Insertion > Numéro de page.','Définir la page → appliquer les styles → structurer les sections → ajouter les éléments récurrents.'),
+  lesson('w2','Styles, tableaux et documents longs','3 h','Structurer un rapport de plusieurs pages et automatiser sa navigation.','Les styles hiérarchisent le document. Les sauts de section permettent des mises en page différentes dans un même fichier.',['Styles Titre 1/2/3 et volet Navigation','Sommaire automatique et mise à jour des champs','Tableaux : dimensions, alignement et répétition d’en-tête','Légendes, renvois, notes et sauts de section'], 'Un mémoire utilise Titre 1 pour les chapitres, Titre 2 pour les sections et un sommaire automatique actualisable.','Transformez un texte brut de 5 pages en rapport structuré avec sommaire, tableau et légende.','Appliquez les styles avant d’insérer le sommaire ; actualisez toute la table après les modifications.','Structurer avec les styles → insérer les éléments → générer le sommaire → vérifier les sauts et la pagination.'),
+  lesson('w3','Révision, références et publipostage','3 h','Collaborer et produire des documents personnalisés à grande échelle.','Word propose le suivi des modifications, les commentaires, les références et la fusion avec une source de données.',['Suivi des modifications, commentaires et comparaison','Sources, citations, bibliographie et notes de bas de page','Publipostage : source, champs, règles et aperçu','Export PDF, accessibilité et protection du document'], 'Une association envoie 250 invitations personnalisées à partir d’une liste Excel contenant nom, ville et adresse.','Préparez une lettre type et fusionnez-la avec 5 contacts fictifs.','Vérifier les en-têtes de colonnes, insérer les champs, prévisualiser chaque destinataire puis terminer la fusion.','Nettoyer la source → démarrer la fusion → associer les champs → prévisualiser → générer et contrôler.')
+ ]},
+ { id:'excel', title:'Microsoft Excel', subtitle:'Tableurs, formules, analyse et automatisation', icon:'X', lessons:[
+  lesson('e1','Classeur, données et références','3 h','Construire un tableau fiable et comprendre les références de cellules.','Excel organise les données en cellules. Une base exploitable respecte une ligne par observation, une colonne par variable et une seule ligne d’en-tête.',['Types : texte, nombre, date, logique et erreur','Références relatives A1, absolues $A$1 et mixtes A$1 / $A1','Tableaux structurés, noms de plages et validation','Tri, filtres, formats numériques et nettoyage'], 'Tableau des ventes : Date | Produit | Région | Quantité | Prix unitaire. Montant = Quantité × Prix unitaire.','Créez un tableau de ventes de 20 lignes, convertissez-le en Tableau et ajoutez un filtre par région.','Une observation par ligne, en-têtes uniques, aucune cellule fusionnée dans la source ; formule structurée =[@Quantité]*[@[Prix unitaire]].','Préparer la source → vérifier les types → convertir en tableau → appliquer les formats → contrôler les doublons.'),
+  lesson('e2','Formules et fonctions indispensables','4 h','Calculer, conditionner, rechercher et agréger des données.','Une formule commence par =. Les fonctions combinent des références et des critères ; les références absolues évitent les décalages lors de la recopie.',['SOMME, MOYENNE, MIN, MAX, NB et NBVAL','SI, ET, OU, SI.CONDITIONS et SIERREUR','SOMME.SI.ENS, NB.SI.ENS et MOYENNE.SI.ENS','RECHERCHEX, INDEX/EQUIV, fonctions texte et dates'], 'TVA en cellule B1 : =A2*(1+$B$1). Total par région : =SOMME.SI.ENS(TableVentes[Montant];TableVentes[Région];E2).','Calculez le chiffre d’affaires, le total par région, la commission si l’objectif est atteint et recherchez le nom d’un produit par code.','Utiliser SOMME.SI.ENS pour les agrégats, SI pour la commission et RECHERCHEX pour retrouver le produit ; verrouiller les paramètres fixes avec $.','Identifier les entrées → écrire une formule simple → tester les cas limites → recopier → vérifier sur un calcul manuel.'),
+  lesson('e3','Analyse avancée, TCD et tableaux de bord','5 h','Transformer des données brutes en indicateurs de décision.','Les tableaux croisés dynamiques agrègent rapidement les données. Power Query automatise l’import et la transformation ; les graphiques rendent les tendances lisibles.',['Nettoyage : espaces, doublons, valeurs manquantes et types','Tableaux croisés dynamiques, segments et chronologie','Graphiques adaptés, KPI et mise en forme conditionnelle','Power Query : importer, transformer, fusionner et actualiser'], 'Un responsable compare ventes, marge et panier moyen par mois, région et commercial dans un tableau de bord filtrable.','Construisez un TCD par région et mois, ajoutez un segment et un graphique de tendance.','Source tabulaire propre, TCD actualisé, segment connecté et graphique avec titre, unité et période explicites.','Nettoyer → charger → agréger → visualiser → interpréter → actualiser.')
+ ]},
+ { id:'powerpoint', title:'Microsoft PowerPoint', subtitle:'Storytelling, design et présentations convaincantes', icon:'P', lessons:[
+  lesson('p1','Structure et narration visuelle','2 h','Construire une présentation orientée message et audience.','Une bonne présentation raconte une histoire : contexte, problème, preuve, recommandation et prochaine étape. Une diapositive porte une idée principale.',['Définir audience, objectif et durée','Plan narratif et hiérarchie des messages','Règle de lisibilité : contraste, taille et espace','Choisir texte, schéma, tableau ou graphique'], 'Au lieu de « Résultats T3 », écrire « Les ventes progressent de 18 % grâce au canal digital ».','Transformez un rapport de 10 pages en plan de 6 diapositives pour un comité de direction.','Une idée par slide, un titre-message, une preuve visuelle et une conclusion/action.','Définir l’objectif → écrire les messages → choisir les preuves → ordonner → supprimer le superflu.'),
+  lesson('p2','Masques, graphiques et multimédia','3 h','Créer un système visuel cohérent et illustrer les données.','Le masque contrôle les règles globales. Les dispositions garantissent la cohérence ; les graphiques doivent servir la comparaison voulue.',['Masque, dispositions, thèmes et variantes','Alignement, grille, formes et icônes','Graphiques liés ou incorporés depuis Excel','Images, vidéo, audio, texte alternatif et compression'], 'Utiliser un graphique en barres pour comparer des catégories et une courbe pour montrer une évolution temporelle.','Créez un masque avec 3 dispositions et ajoutez un graphique de ventes avec source et unité.','Le masque porte logo, pied de page et typographies ; les données du graphique sont lisibles et sourcées.','Définir le thème → construire le masque → choisir une disposition → insérer les visuels → vérifier l’accessibilité.'),
+  lesson('p3','Animation, présentation et diffusion','2 h','Présenter avec maîtrise et diffuser un fichier fiable.','Les animations guident l’attention, elles ne doivent pas ralentir le message. Le mode Présentateur sépare les notes du public.',['Transitions sobres et animations par étapes','Déclencheurs, ordre et durée','Mode Présentateur, notes et minutage','Export PDF/vidéo, polices et vérification finale'], 'Révéler progressivement les trois étapes d’un processus plutôt que faire apparaître tous les éléments simultanément.','Préparez une présentation de 5 minutes avec notes, transitions sobres et export PDF.','Tester sur l’écran cible, contrôler les médias et polices, répéter avec le minutage puis exporter.','Répéter → vérifier le matériel → présenter → recueillir les questions → partager le PDF final.')
+ ]},
+ { id:'access', title:'Microsoft Access', subtitle:'Bases relationnelles, requêtes et applications métier', icon:'A', lessons:[
+  lesson('a1','Modélisation relationnelle','3 h','Concevoir une base cohérente sans duplication inutile.','Une base relationnelle stocke chaque fait une seule fois et relie les tables par des clés. Le modèle précède la création des objets Access.',['Tables, champs, enregistrements et types','Clé primaire, clé étrangère et intégrité référentielle','Relations 1–1, 1–N et N–N via table associative','Normalisation : éviter répétitions et anomalies'], 'Clients (ClientID) reliée à Commandes (CommandeID, ClientID) : un client peut avoir plusieurs commandes.','Modélisez une petite bibliothèque avec Adhérents, Livres et Emprunts.','Créer une table Emprunts avec les deux clés étrangères ; la relation N–N entre adhérents et livres passe par Emprunts.','Lister les entités → définir les attributs → choisir les clés → dessiner les relations → vérifier les cardinalités.'),
+  lesson('a2','Tables, relations et requêtes SQL','4 h','Créer des tables et interroger les données avec précision.','Access combine interface graphique et SQL. Une requête SELECT choisit les colonnes, WHERE filtre, JOIN relie et GROUP BY agrège.',['Types de données, index et règles de validation','Relations et intégrité référentielle','SELECT, WHERE, ORDER BY, JOIN et GROUP BY','Paramètres, agrégats et requêtes action'], 'SELECT Ville, COUNT(*) AS NbClients FROM Clients GROUP BY Ville ORDER BY NbClients DESC;','Créez les tables Clients et Commandes puis affichez les clients ayant au moins une commande.','INNER JOIN sur ClientID ; tester aussi les clients sans commande avec LEFT JOIN selon le besoin.','Créer les tables → définir les clés → établir les relations → écrire la requête → vérifier les résultats.'),
+  lesson('a3','Formulaires, états et maintenance','3 h','Construire une interface de saisie et des états exploitables.','Les formulaires sécurisent la saisie ; les états organisent l’impression. Les sauvegardes et la maintenance préservent la fiabilité.',['Formulaires, contrôles, listes et sous-formulaires','États, regroupements, totaux et export PDF','Macros et automatisation simple','Sauvegarde, compactage, séparation front-end/back-end'], 'Un formulaire Client contient un sous-formulaire affichant ses commandes, sans ressaisir les coordonnées du client.','Créez un formulaire de commande et un état des ventes par mois.','Utiliser une liste liée au client, un sous-formulaire lié par ClientID et un état groupé par mois.','Préparer les requêtes → générer le formulaire → tester la validation → créer l’état → sauvegarder.')
+ ]}
 ]
