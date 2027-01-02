@@ -10,6 +10,7 @@ type Slide = {
   answer?: string
   notes?: string
   image?: string
+  resources?: { label: string; href: string }[]
 }
 
 export function PresentationMode({ title, slides, onClose }: { title: string; slides: Slide[]; onClose: () => void }) {
@@ -96,6 +97,7 @@ export function PresentationMode({ title, slides, onClose }: { title: string; sl
               <h1>{slide.title}</h1>
               {slide.body && <p className="slide-lead">{slide.body}</p>}
               {slide.image && <img className="slide-illustration" src={slide.image} alt="" />}
+              {slide.resources?.length ? <div className="slide-resources"><b>FICHIERS POUR LA DÉMONSTRATION</b>{slide.resources.map(resource => <a key={resource.href} href={resource.href} download>{resource.label} ↗</a>)}</div> : null}
               {slide.bullets?.length ? <ul className="slide-points">{slide.bullets.map((item, i) => <li key={i}><span>{String(i + 1).padStart(2, '0')}</span>{item}</li>)}</ul> : null}
               {slide.example && <section className="slide-callout example"><b><span>↗</span> EXEMPLE CONCRET</b><p>{slide.example}</p></section>}
               {slide.task && <section className="slide-callout task"><b><span>✳</span> MISE EN PRATIQUE</b><p>{slide.task}</p>{slide.answer && <details><summary>Afficher le corrigé</summary><p>{slide.answer}</p></details>}</section>}
