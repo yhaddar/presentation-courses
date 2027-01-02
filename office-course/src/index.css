@@ -249,3 +249,10 @@ html:has(.presentation-pro), body:has(.presentation-pro), body:has(.presentation
   border:0 !important; border-radius:0 !important; box-shadow:none !important;
 }
 .presentation-pro .slide-content { min-width:0 !important; min-height:0 !important; overflow:hidden !important; }
+
+
+/* Downloadable trainer datasets displayed in relevant Office slides. */
+.slide-resources{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 4px;padding:10px 12px;border:1px solid #d9e2ef;border-radius:12px;background:#f7f9fc}
+.slide-resources>b{width:100%;font-size:10px;letter-spacing:.12em;color:#68758a}
+.slide-resources>a{display:inline-flex;align-items:center;padding:7px 11px;border-radius:8px;background:#fff;border:1px solid #d8e0eb;color:#234c83;font-size:12px;font-weight:650;text-decoration:none}
+.slide-resources>a:hover{background:#eaf2ff;border-color:#9bb8df}
