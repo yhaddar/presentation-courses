@@ -1,0 +1,9 @@
+AdherentID;Nom;Prenom;Ville;Telephone;Email;DateAdhesion;Statut
+101;Amrani;Sara;Rabat;0600000101;sara.amrani@example.test;2025-01-15;Actif
+102;El Fassi;Yassine;Sale;0600000102;yassine.fassi@example.test;2025-02-03;Actif
+103;Bennis;Nora;Temara;0600000103;nora.bennis@example.test;2024-11-20;A renouveler
+104;Alaoui;Mehdi;Rabat;0600000104;mehdi.alaoui@example.test;2025-04-09;Actif
+105;Tazi;Imane;Kenitra;0600000105;imane.tazi@example.test;2024-08-12;Suspendu
+106;Lahlou;Adam;Sale;0600000106;adam.lahlou@example.test;2026-01-07;Actif
+107;Idrissi;Meryem;Rabat;0600000107;meryem.idrissi@example.test;2025-07-18;A renouveler
+108;Benali;Omar;Temara;0600000108;omar.benali@example.test;2026-02-01;Actif

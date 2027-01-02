@@ -1,0 +1,7 @@
+ProduitID;Produit;Categorie;PrixUnitaireDH;StockInitial
+PR-01;PC Portable Pro;Informatique;8900;18
+PR-02;Ecran 24 pouces;Accessoires;1450;40
+PR-03;Clavier sans fil;Accessoires;320;65
+PR-04;Imprimante laser;Bureautique;2100;22
+PR-05;PC Portable Essentiel;Informatique;6200;15
+PR-06;Disque SSD 1To;Stockage;890;30
