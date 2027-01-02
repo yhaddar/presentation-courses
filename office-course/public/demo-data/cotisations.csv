@@ -1,0 +1,8 @@
+PaiementID;AdherentID;DatePaiement;Annee;MontantDH;ModePaiement;Statut
+PAY-001;101;2027-01-10;2027;300;Especes;Regle
+PAY-002;102;2027-01-11;2027;300;Virement;Regle
+PAY-003;103;2026-01-12;2026;250;Especes;Regle
+PAY-004;104;2027-01-14;2027;300;Carte;Regle
+PAY-005;105;2026-01-20;2026;250;Especes;En attente
+PAY-006;106;2027-01-22;2027;300;Virement;Regle
+PAY-007;108;2027-01-23;2027;300;Carte;Regle
